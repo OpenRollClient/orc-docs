@@ -2,7 +2,7 @@
 
 OpenRollClient’s documentation workflow uses folders as task states. A reviewer can see a proposed change, its approval boundary and the current work in a Git diff. The included Go CLI, OpenGameTools (OGT), reads those same files.
 
-[Build OGT](OGT.md) · [Try four boards](examples/README.md) · [Start with templates](templates/README.md) · [Read the workflow](docs/project/docs-folder-workflow/plan.md) · [License register](https://github.com/OpenRollClient/orc-licenses/blob/main/REPOSITORIES.md)
+[Browse the live catalog](https://openrollclient.github.io/orc-docs/) · [Download OGT](https://github.com/OpenRollClient/orc-docs/releases/tag/v0.1.0) · [Build OGT](OGT.md) · [Try four boards](examples/README.md) · [Start with templates](templates/README.md) · [Read the workflow](docs/project/docs-folder-workflow/plan.md) · [License register](https://github.com/OpenRollClient/orc-licenses/blob/main/REPOSITORIES.md)
 
 ## Try a board
 
@@ -53,3 +53,5 @@ Substitute any name below after `--skill`. A skill supplies instructions and its
 Adapted from OpenRollClient contributors’ OGT sources, Markdown Kanban module, agent definitions, project rules and workflow documentation. The collection prefers canonical `docs/skills` material over harness pointers. The three development skills draw on `.claude/skills`. Project-specific procedures are excerpts or adaptations. The structural search and JSON guides retain their source instructions. [ast-grep](https://ast-grep.github.io/) and [jq](https://jqlang.org/) are separate projects.
 
 This distribution includes the documentation commands and their dependencies. It omits ORC product specifications, game code, build assets, private checks, deployment infrastructure and live coordination data. The boards use invented names and identifiers. No services or workers start automatically.
+
+[Site source and build instructions](site/README.md) explain how the catalog is generated from this repository.
