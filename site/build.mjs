@@ -117,7 +117,7 @@ for(const {url,title,html} of pages){
 <title>${title} · OpenRollClient</title>
 <link rel="preconnect" href="https://cdn.openrollclient.com">
 <link rel="icon" href="${base}brand/orc.webp">
-<link rel="stylesheet" href="${base}style.css?v=4">
+<link rel="stylesheet" href="${base}style.css?v=5">
 <script defer src="${base}app.js?v=3"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">

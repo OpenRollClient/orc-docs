@@ -6,6 +6,10 @@ OpenRollClient’s documentation workflow uses folders as task states. A reviewe
 
 ## Try a board
 
+![Lantern Library reader release with 14 tasks across Pending, In progress, Done in review and Done](examples/reader-board.svg)
+
+Each column represents a folder under `.todo/`. The illustration shows a fictional release. The [four runnable examples](examples/README.md) use seven cards so you can follow each move in Git.
+
 From the checkout root with Go 1.27.3, run the following in a POSIX shell.
 
 ```sh
