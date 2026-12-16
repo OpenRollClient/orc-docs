@@ -110,15 +110,15 @@ for(const {url,title,html} of pages){
   ['downloads','Downloads','chest']
  ].map(([id,name,image])=>`<a href="${base+id}/" ${url.startsWith(id+'/')?'aria-current="page"':''}>${art(image,56)}<span>${id==='ogt'?'OGT<b> commands</b>':name}</span></a>`).join('')
  const search=`<div class="search">${art('search',42)}<input type="search" id="query" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off"><kbd>/</kbd></div>`
- const masthead=`<div class="mast"><div class="wrap"><div><h1>ORC Docs</h1><p>We use these tools to build ${link(orc,'OpenRollClient')}.<br>Use them in your project, too.</p></div></div></div>`
+ const masthead=`<div class="mast"><video id="camp" muted playsinline loop aria-hidden="true" poster="${base}brand/camp-poster.webp" data-src="${base}brand/camp-loop.mp4"></video><button type="button" id="motion" hidden>Play animation</button><div class="wrap"><div><h1>ORC Docs</h1><p>We use these tools to build ${link(orc,'OpenRollClient')}.<br>Use them in your project, too.</p></div></div></div>`
  fs.writeFileSync(dir+'/index.html',`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · OpenRollClient</title>
 <link rel="preconnect" href="https://cdn.openrollclient.com">
 <link rel="icon" href="${base}brand/orc.webp">
-<link rel="stylesheet" href="${base}style.css?v=3">
-<script defer src="${base}app.js?v=2"></script></head>
+<link rel="stylesheet" href="${base}style.css?v=4">
+<script defer src="${base}app.js?v=3"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
  <a class="brand" href="${base}"><img src="${base}brand/orc.webp" width="46" height="46" alt="">OpenRollClient <span>Docs</span></a>
