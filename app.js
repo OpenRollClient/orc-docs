@@ -38,6 +38,7 @@ async function search(){
  const hits=list.filter(e=>terms.every(t=>(e.title+' '+e.group+' '+e.keywords).toLowerCase().includes(t)))
  hits.sort((a,b)=>Number(b.title.toLowerCase().includes(text))-Number(a.title.toLowerCase().includes(text)))
  const h=document.createElement('h2')
+ h.setAttribute('role','status')
  h.textContent=hits.length?hits.length+(hits.length===1?' result':' results'):'No results. Try “claim” or “skills”.'
  results.replaceChildren(h)
  for(const item of hits){

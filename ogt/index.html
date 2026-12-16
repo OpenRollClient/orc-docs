@@ -1,6 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGT commands · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
- <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" >Skills</a><a href="/orc-docs/agents/" >Agents</a><a href="/orc-docs/ogt/" aria-current="page">OGT commands</a><a href="/orc-docs/examples/" >Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
- <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><div class="intro"><div class="eyebrow">OpenGameTools</div><h1>Command reference</h1><p>Expand a command to see its syntax and flags. Set --root to the directory containing docs/.</p></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools">Go source ↗</a> &nbsp; · &nbsp; <a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/cmd/main.go">Entry point ↗</a> &nbsp; · &nbsp; <a class="" href="#build">Build instructions ↓</a></p><h2>ogt docs</h2><details id="docs-areas"><summary><code>ogt docs areas</code> List docs/ area roots that exist (stable atlas)</summary><pre>ogt docs areas [flags]
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGT commands · OpenRollClient</title>
+<link rel="preconnect" href="https://cdn.openrollclient.com">
+<link rel="icon" href="/orc-docs/brand/orc.webp">
+<link rel="stylesheet" href="/orc-docs/style.css?v=2">
+<script defer src="/orc-docs/app.js?v=2"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="46" height="46" alt="">OpenRollClient <span>Docs</span></a>
+ <div class="search"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/search.png" alt="" width="42" height="42" decoding="async"><input type="search" id="query" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off"><kbd>/</kbd></div><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub</a>
+</div></header>
+
+<div class="wrap desk">
+ <aside><nav aria-label="Documentation"><a href="/orc-docs/skills/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/skills_tree.png" alt="" width="56" height="56" decoding="async"><span>Skills</span></a><a href="/orc-docs/agents/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/npcs.png" alt="" width="56" height="56" decoding="async"><span>Agents</span></a><a href="/orc-docs/ogt/" aria-current="page"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/abilities.png" alt="" width="56" height="56" decoding="async"><span>OGT<b> commands</b></span></a><a href="/orc-docs/examples/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/scenarios.png" alt="" width="56" height="56" decoding="async"><span>Examples</span></a><a href="/orc-docs/downloads/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/chest.png" alt="" width="56" height="56" decoding="async"><span>Downloads</span></a></nav>
+ <div class="edition"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/inventory.png" alt="" width="84" height="84" decoding="async"><div><strong>OpenGameTools</strong><br><a class="" href="https://github.com/OpenRollClient/orc-docs/releases/tag/v0.1.0">Release v0.1.0</a></div></div>
+ <a class="primary" href="/orc-docs/downloads/">Download OGT</a>
+ </aside>
+ <main id="main"><div id="results" hidden></div><div id="content"><div class="intro"><div class="eyebrow">OpenGameTools</div><h1>Command reference</h1><p>Expand a command to see its syntax and flags. Set --root to the directory containing docs/.</p></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools">Go source</a> &nbsp; · &nbsp; <a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/cmd/main.go">Entry point</a> &nbsp; · &nbsp; <a class="" href="#build">Build instructions</a></p><h2>ogt docs</h2><details id="docs-areas"><summary><code>ogt docs areas</code> List docs/ area roots that exist (stable atlas)</summary><pre>ogt docs areas [flags]
 
 Flags:
   -h, --help          help for areas
@@ -196,4 +213,8 @@ ogt agents check --root &quot;$lab&quot;
 <p>Edit <code>docs/agents/&lt;role&gt;/AGENT.md</code>, including permissions and model preferences, before generating any project configuration. Sync renders Claude and OpenCode Markdown, Codex TOML and plugin Markdown in <code>.claude/agents</code>, <code>.opencode/agents</code>, <code>.codex/agents</code> and <code>.agents/plugins/orc/agents</code>. The public checkout tracks canonical definitions only. Running <code>agents check</code> before sync reports missing outputs. Run sync in the disposable copy first and inspect the diff before adopting generated files. Rendering does not launch a model.</p>
 <h2>Compatibility</h2>
 <p>The public skill scanner also reads top-level <code>skills/</code>. The original harness directories and <code>docs/skills</code> remain supported. Legacy path mappings, some help examples and historical test paths reflect upstream checkout conventions. Use this guide for standalone commands. No monorepo Make targets, product configuration, content checks, sprite tools, remote orchestration or deployment commands are bundled. The release package retains local task shipping records. Moving to <code>done-and-shipped</code> writes a local ledger and makes no external release.</p>
-</section></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>
+</section></div></main>
+</div>
+<div id="status" role="status"></div>
+<footer class="wrap"><a class="" href="/orc-docs/">OpenRollClient Docs</a> <a class="" href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools">OGT source</a> <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub</a></footer>
+</body></html>

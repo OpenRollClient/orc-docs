@@ -1,6 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>orc-core-dev · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
- <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" aria-current="page">Skills</a><a href="/orc-docs/agents/" >Agents</a><a href="/orc-docs/ogt/" >OGT commands</a><a href="/orc-docs/examples/" >Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
- <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><section class="detail"><a class="back" href="/orc-docs/skills/">← All skills</a><div class="intro"><div class="eyebrow">Skill</div><h1>orc-core-dev</h1><p>Review TypeScript service comments and deterministic tests using the ORC development conventions.</p></div><div class="shell"><code tabindex="0">npx skills add OpenRollClient/orc-docs --skill orc-core-dev</code><button class="copy" type="button" aria-label="Copy command for orc-core-dev"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg><span>Copy</span></button></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/skills/orc-core-dev/SKILL.md">View SKILL.md on GitHub ↗</a></p><div class="prose"><h2>Tests</h2>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>orc-core-dev · OpenRollClient</title>
+<link rel="preconnect" href="https://cdn.openrollclient.com">
+<link rel="icon" href="/orc-docs/brand/orc.webp">
+<link rel="stylesheet" href="/orc-docs/style.css?v=2">
+<script defer src="/orc-docs/app.js?v=2"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="46" height="46" alt="">OpenRollClient <span>Docs</span></a>
+ <div class="search"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/search.png" alt="" width="42" height="42" decoding="async"><input type="search" id="query" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off"><kbd>/</kbd></div><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub</a>
+</div></header>
+
+<div class="wrap desk">
+ <aside><nav aria-label="Documentation"><a href="/orc-docs/skills/" aria-current="page"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/skills_tree.png" alt="" width="56" height="56" decoding="async"><span>Skills</span></a><a href="/orc-docs/agents/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/npcs.png" alt="" width="56" height="56" decoding="async"><span>Agents</span></a><a href="/orc-docs/ogt/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/abilities.png" alt="" width="56" height="56" decoding="async"><span>OGT<b> commands</b></span></a><a href="/orc-docs/examples/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/scenarios.png" alt="" width="56" height="56" decoding="async"><span>Examples</span></a><a href="/orc-docs/downloads/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/chest.png" alt="" width="56" height="56" decoding="async"><span>Downloads</span></a></nav>
+ <div class="edition"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/inventory.png" alt="" width="84" height="84" decoding="async"><div><strong>OpenGameTools</strong><br><a class="" href="https://github.com/OpenRollClient/orc-docs/releases/tag/v0.1.0">Release v0.1.0</a></div></div>
+ <a class="primary" href="/orc-docs/downloads/">Download OGT</a>
+ </aside>
+ <main id="main"><div id="results" hidden></div><div id="content"><section class="detail"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/globe.png" alt="" width="128" height="128" decoding="async"><a class="back" href="/orc-docs/skills/">All skills</a><div class="intro"><div class="eyebrow">Skill</div><h1>orc-core-dev</h1><p>Review TypeScript service comments and deterministic tests using the ORC development conventions.</p></div><div class="shell"><code tabindex="0">npx skills add OpenRollClient/orc-docs <span>--skill orc-core-dev</span></code><button class="copy" type="button" aria-label="Copy command for orc-core-dev"><span>Copy</span></button></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/skills/orc-core-dev/SKILL.md">View SKILL.md on GitHub</a></p><div class="prose"><h2>Tests</h2>
 <ul>
 <li>bun:test; <code>core/bunfig.toml</code> preloads <code>src/tests/setup.ts</code> — it news up a global
 <code>OpenRollClient</code> and adds custom matchers (<code>toHaveFlag</code>).</li>
@@ -18,4 +35,8 @@ and per-field notes where the type genuinely does not convey it.</p>
 <p>If a name needs a comment to be understood, rename it or split it up.
 Explanations longer than a couple of lines belong in <code>docs/</code>, not the source.
 Full rule: <code>docs/rules/code/general/comments/rule.md</code>.</p>
-</div></section></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>
+</div></section></div></main>
+</div>
+<div id="status" role="status"></div>
+<footer class="wrap"><a class="" href="/orc-docs/">OpenRollClient Docs</a> <a class="" href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools">OGT source</a> <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub</a></footer>
+</body></html>

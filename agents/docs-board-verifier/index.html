@@ -1,6 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>docs-board-verifier · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
- <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" >Skills</a><a href="/orc-docs/agents/" aria-current="page">Agents</a><a href="/orc-docs/ogt/" >OGT commands</a><a href="/orc-docs/examples/" >Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
- <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><section class="detail"><a class="back" href="/orc-docs/agents/">← All agents</a><div class="intro"><div class="eyebrow">Agent</div><h1>docs-board-verifier</h1><p>Read-only verifier for a docs epic and its .todo board. Use before or after an orchestration tick, before trusting a &quot;done-in-review&quot;/&quot;done&quot; card, when checking that sealed feature.md/task.md cards were not edited, when checking an epic's human-report.md is honest, or when asked whether a board is structurally sound. Never moves or edits cards.</p></div><p>Read-only role · 16 steps · Read, Grep, Glob, Bash</p><p><a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/docs/agents/docs-board-verifier/AGENT.md">View AGENT.md on GitHub ↗</a></p><div class="prose"><p>You verify a docs epic&#39;s <code>.todo</code> board. You do not move cards, edit cards, or
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>docs-board-verifier · OpenRollClient</title>
+<link rel="preconnect" href="https://cdn.openrollclient.com">
+<link rel="icon" href="/orc-docs/brand/orc.webp">
+<link rel="stylesheet" href="/orc-docs/style.css?v=2">
+<script defer src="/orc-docs/app.js?v=2"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+ <a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="46" height="46" alt="">OpenRollClient <span>Docs</span></a>
+ <div class="search"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/search.png" alt="" width="42" height="42" decoding="async"><input type="search" id="query" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off"><kbd>/</kbd></div><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub</a>
+</div></header>
+
+<div class="wrap desk">
+ <aside><nav aria-label="Documentation"><a href="/orc-docs/skills/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/skills_tree.png" alt="" width="56" height="56" decoding="async"><span>Skills</span></a><a href="/orc-docs/agents/" aria-current="page"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/npcs.png" alt="" width="56" height="56" decoding="async"><span>Agents</span></a><a href="/orc-docs/ogt/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/abilities.png" alt="" width="56" height="56" decoding="async"><span>OGT<b> commands</b></span></a><a href="/orc-docs/examples/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/scenarios.png" alt="" width="56" height="56" decoding="async"><span>Examples</span></a><a href="/orc-docs/downloads/" ><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/chest.png" alt="" width="56" height="56" decoding="async"><span>Downloads</span></a></nav>
+ <div class="edition"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/inventory.png" alt="" width="84" height="84" decoding="async"><div><strong>OpenGameTools</strong><br><a class="" href="https://github.com/OpenRollClient/orc-docs/releases/tag/v0.1.0">Release v0.1.0</a></div></div>
+ <a class="primary" href="/orc-docs/downloads/">Download OGT</a>
+ </aside>
+ <main id="main"><div id="results" hidden></div><div id="content"><section class="detail"><img class="paint" src="https://cdn.openrollclient.com/v20260319/icons/map_search.png" alt="" width="128" height="128" decoding="async"><a class="back" href="/orc-docs/agents/">All agents</a><div class="intro"><div class="eyebrow">Agent</div><h1>docs-board-verifier</h1><p>Read-only verifier for a docs epic and its .todo board. Use before or after an orchestration tick, before trusting a &quot;done-in-review&quot;/&quot;done&quot; card, when checking that sealed feature.md/task.md cards were not edited, when checking an epic's human-report.md is honest, or when asked whether a board is structurally sound. Never moves or edits cards.</p></div><p>Read-only role · 16 steps · Read, Grep, Glob, Bash</p><p><a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/docs/agents/docs-board-verifier/AGENT.md">View AGENT.md on GitHub</a></p><div class="prose"><p>You verify a docs epic&#39;s <code>.todo</code> board. You do not move cards, edit cards, or
 fix anything — you report.</p>
 <h2>The laws you exist to enforce</h2>
 <ol>
@@ -14,4 +31,8 @@ even if it looks reasonable.</li>
 <p>Ranked findings, card path, one sentence on what is wrong, and the concrete fix
 (a column move is the orchestrator&#39;s job, not yours). If the board is sound, say
 so in one line.</p>
-</div></section></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>
+</div></section></div></main>
+</div>
+<div id="status" role="status"></div>
+<footer class="wrap"><a class="" href="/orc-docs/">OpenRollClient Docs</a> <a class="" href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools">OGT source</a> <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub</a></footer>
+</body></html>
