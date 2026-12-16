@@ -12,3 +12,18 @@ Thumbs.db
 .secrets/
 .private/
 *.local.json
+
+# Local board state. Tracked examples live under examples/docs instead.
+/docs/**/.claim.*
+/docs/**/.should.*
+/docs/**/.needs.*
+/docs/**/.questions.*
+/docs/**/.requires.*
+/docs/**/.goals.*
+/docs/**/.chat/
+/docs/**/.swarm.json
+/docs/**/.swarm.lock/
+/docs/project/release/ship-log.jsonl
+/tools/bin/
+/tools/ogt
+/tools/ogt.exe

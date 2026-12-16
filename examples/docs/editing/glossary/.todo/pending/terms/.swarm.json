@@ -1,0 +1,13 @@
+{
+  "owner": "sample",
+  "agent": "docs-board-verifier",
+  "runId": "demo-run",
+  "parentSession": "demo-parent",
+  "workers": {
+    "demo-worker": "rules-compliance-reviewer"
+  },
+  "paths": [
+    "guide/terms.md"
+  ],
+  "claim": ".claim.docs-board-verifier.1700000000000"
+}

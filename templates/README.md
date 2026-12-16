@@ -6,7 +6,7 @@ Keep the canonical role in `docs/agents/<role>/AGENT.md` and the canonical proce
 
 ## Optional OGT workflow
 
-OGT is distributed separately. Consult your installed version's command help for arguments and project configuration.
+Build the included [OGT source](../OGT.md). Consult your installed version's command help for arguments and project configuration.
 
 1. List documentation areas and inspect the tree to find the feature.
 2. Read the feature status and list its tasks before drafting a change.

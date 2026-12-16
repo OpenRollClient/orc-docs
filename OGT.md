@@ -1,31 +1,55 @@
-# Inspecting a documentation workspace with OGT
+# Building and using OpenGameTools
 
-This is a command reference for projects already configured with OGT. The starter files can also be read directly. This repository contains no OGT binary or automatic setup.
+[Overview](README.md) · [Board exercises](examples/README.md) · [Command sources](tools/commands)
 
-## Find a feature
+## Build from a checkout
 
-From a configured project root, use the discovery commands to identify the area, then follow the feature path to its target and status records. Consult the installed command help for path arguments and filters.
+The [module](tools/go.mod) declares Go 1.26.0 and selects Go 1.27.3. Use Go 1.27.3 to reproduce the tested setup. The first build needs access to public Go dependencies or a populated module cache. Run from the repository root.
 
 ```sh
-ogt docs areas
-ogt docs tree
+(cd tools && go mod verify && go test ./... && go build -trimpath -o bin/ogt ./cmd)
+(cd tools/markdown-kanban && go test ./...)
+export PATH="$PWD/tools/bin:$PATH"
+ogt --help
+ogt docs --help
+```
+
+Keep [markdown-kanban](tools/markdown-kanban) alongside the parent module. The local `replace` in `tools/go.mod` points there. Its separate module boundary means the parent test command skips its tests. The registry loads the real [docs](tools/commands/docs), [agents](tools/commands/agents) and [skills](tools/commands/skills) packages through a small public entry point. Set a build label with `go build -ldflags "-X main.Version=local" -o bin/ogt ./cmd` inside `tools/`.
+
+## Inspect before writing
+
+```sh
+ogt docs areas --root examples
+ogt docs tree --root examples
 ogt docs columns
-ogt docs todo
+ogt docs todo --root examples --recursive --all
+ogt docs status --root examples --recursive
+ogt docs board --root examples --json
+ogt docs resolve-ref '<task>/save-page/task.md' --root examples
+ogt docs guard --root examples --structure
+ogt docs next --root examples --all
+ogt docs claims --root examples
 ```
 
-For the [fictional bookmark example](examples/docs/reading/bookmarks/feature.md), the area is `reading`, the feature is `bookmarks`, and the proposed change is [save-page](examples/docs/reading/bookmarks/.todo/draft/save-page/task.md). Its folder places it in draft. A draft is a proposal, even if someone has already named a reviewer.
+`--root` points to the directory containing `docs/`. Pass it explicitly for nested workspaces. A task reference follows a slug across moves. Use `--source` to disambiguate a local reference. The sample contains one intentionally stale ordinary claim, so the structural guard warns. A missing matching claim for a swarm lease is an error.
 
-## Check roles and procedures
+Use `ogt docs guard --diff --strict` inside a working Git checkout to inspect changes to protected paths. Review proposed moves without `--write` first. Approval flags record a human decision and cannot authenticate the person who made it. The [transition map](tools/internal/docsindex/move.go) is authoritative.
+
+## Inspect and render roles
 
 ```sh
-ogt agents list
-ogt agents check
-ogt skills list
-ogt skills check
+ogt skills list --root .
+ogt skills check --root .
+ogt agents list --root .
+lab=$(mktemp -d)
+cp -R docs "$lab/"
+ogt agents sync --root "$lab"
+ogt agents sync --root "$lab" --write
+ogt agents check --root "$lab"
 ```
 
-Use the lists to find the canonical definitions. Review the [agent](templates/docs/agents/role/AGENT.md) for scope and permissions, the [skill](templates/docs/skills/skill/SKILL.md) for procedure and the [rule index](templates/docs/rules/code/README.md) for references. Project checks can require configuration beyond this example.
+Edit `docs/agents/<role>/AGENT.md`, including permissions and model preferences, before generating any project configuration. Sync renders Claude and OpenCode Markdown, Codex TOML and plugin Markdown in `.claude/agents`, `.opencode/agents`, `.codex/agents` and `.agents/plugins/orc/agents`. The public checkout tracks canonical definitions only. Running `agents check` before sync reports missing outputs. Run sync in the disposable copy first and inspect the diff before adopting generated files. Rendering does not launch a model.
 
-## Hand off work
+## Compatibility
 
-Check current ownership with `ogt docs claims --json` before assigning a task. Keep live assignments and machine-specific state local. Record the intended outcome in the task, the evidence in status and the human decision at the appropriate [board stage](templates/docs/area/feature/.todo/README.md).
+The public skill scanner also reads top-level `skills/`. The original harness directories and `docs/skills` remain supported. Legacy path mappings, some help examples and historical test paths reflect upstream checkout conventions. Use this guide for standalone commands. No monorepo Make targets, product configuration, content checks, sprite tools, remote orchestration or deployment commands are bundled. The release package retains local task shipping records. Moving to `done-and-shipped` writes a local ledger and makes no external release.
