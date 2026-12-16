@@ -44,6 +44,14 @@ const agents={
 }
 const art=(id,size=72)=>`<img class="paint" src="${cdn}icons/${id}.png" alt="" width="${size}" height="${size}" decoding="async">`
 const intro=(label,title,text)=>`<div class="intro"><div class="eyebrow">${label}</div><h1>${title}</h1><p>${text}</p></div>`
+const orc='https://openrollclient.com/', steam='https://store.steampowered.com/app/3325630/'
+const showcase=`<section class="showcase wrap" aria-labelledby="orc-title">
+ ${art('dices',124)}
+ <div><h2 id="orc-title">Built for OpenRollClient</h2>
+ <p>We use these tools to plan features and review changes to our virtual tabletop. Try the same workflow in your own project with ${link(base+'examples/','a sample board')}.</p></div>
+ <div class="destinations">${link(orc,'OpenRollClient.com','primary')}${link(steam,'View on Steam','store')}
+ <small>The Steam link may open the storefront until the listing is public.</small></div>
+</section>`
 const groups={}
 for(const kind of ['Skills','Agents']){
  const skill=kind==='Skills',dir=skill?'skills':'docs/agents'
@@ -102,14 +110,14 @@ for(const {url,title,html} of pages){
   ['downloads','Downloads','chest']
  ].map(([id,name,image])=>`<a href="${base+id}/" ${url.startsWith(id+'/')?'aria-current="page"':''}>${art(image,56)}<span>${id==='ogt'?'OGT<b> commands</b>':name}</span></a>`).join('')
  const search=`<div class="search">${art('search',42)}<input type="search" id="query" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off"><kbd>/</kbd></div>`
- const masthead=`<div class="mast"><div class="wrap"><div><h1>ORC Docs</h1><p>Skills, agents and command-line tools for managing project documentation in Git.</p></div></div></div>`
+ const masthead=`<div class="mast"><div class="wrap"><div><h1>ORC Docs</h1><p>We use these tools to build ${link(orc,'OpenRollClient')}.<br>Use them in your project, too.</p></div></div></div>`
  fs.writeFileSync(dir+'/index.html',`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} · OpenRollClient</title>
 <link rel="preconnect" href="https://cdn.openrollclient.com">
 <link rel="icon" href="${base}brand/orc.webp">
-<link rel="stylesheet" href="${base}style.css?v=2">
+<link rel="stylesheet" href="${base}style.css?v=3">
 <script defer src="${base}app.js?v=2"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
@@ -124,6 +132,7 @@ ${url?'':masthead}
  </aside>
  <main id="main"><div id="results" hidden></div><div id="content">${html}</div></main>
 </div>
+${showcase}
 <div id="status" role="status"></div>
 <footer class="wrap">${link(base,'OpenRollClient Docs')} ${link(repo+'/tree/'+version+'/tools','OGT source')} ${link(repo,'GitHub')}</footer>
 </body></html>`)

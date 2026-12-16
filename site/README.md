@@ -2,7 +2,7 @@
 
 [Published catalog](https://openrollclient.github.io/orc-docs/) · [OGT release](https://github.com/OpenRollClient/orc-docs/releases/tag/v0.1.0)
 
-The site is static. Its inputs are the reviewed skills, agent definitions, example walkthrough, build guide and OGT help output in this repository. The website icon appears in the header. Painted icons and the campsite backdrop load directly from the [published ORC CDN](https://cdn.openrollclient.com/manifest.json). Typography uses local system fonts.
+The site is static. Its inputs are the reviewed skills, agent definitions, example walkthrough, build guide and OGT help output in this repository. The website icon appears in the header. Painted icons load from the [published ORC CDN](https://cdn.openrollclient.com/manifest.json). The local header uses a Nano Banana character repaint of the [original ORC campsite](https://cdn.openrollclient.com/v20260319/app_background.png). Typography uses local system fonts.
 
 ## Reproduce the catalog
 
