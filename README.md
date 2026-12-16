@@ -2,6 +2,8 @@
 
 A starter for teams that keep feature documentation, project rules, agent definitions and task boards in Git. It describes the directory structure used with OGT. You can read and adapt the layout without running a service.
 
+[Browse templates](templates/README.md) · [Read the bookmark example](examples/docs/reading/bookmarks/feature.md) · [OGT command guide](OGT.md) · [License register](https://github.com/OpenRollClient/orc-licenses/blob/main/REPOSITORIES.md)
+
 ## Start with one feature
 
 1. Choose one area and a short feature name. Give the feature its own directory under `docs/`.
