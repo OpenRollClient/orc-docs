@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OGT commands · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
+ <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" >Skills</a><a href="/orc-docs/agents/" >Agents</a><a href="/orc-docs/ogt/" aria-current="page">OGT commands</a><a href="/orc-docs/examples/" >Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
+ <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><div class="intro"><div class="eyebrow">OpenGameTools</div><h1>Command reference</h1><p>Expand a command to see its syntax and flags. Set --root to the directory containing docs/.</p></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools">Go source ↗</a> &nbsp; · &nbsp; <a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/cmd/main.go">Entry point ↗</a> &nbsp; · &nbsp; <a class="" href="#build">Build instructions ↓</a></p><h2>ogt docs</h2><details id="docs-areas"><summary><code>ogt docs areas</code> List docs/ area roots that exist (stable atlas)</summary><pre>ogt docs areas [flags]
+
+Flags:
+  -h, --help          help for areas
+      --json          JSON output
+      --root string   ORC monorepo root</pre></details><details id="docs-board"><summary><code>ogt docs board</code> One board snapshot: tasks by column, epics, roadmaps</summary><pre>ogt docs board [flags]
+
+Flags:
+  -h, --help          help for board
+      --json          JSON output
+      --root string   ORC monorepo root</pre></details><details id="docs-chat"><summary><code>ogt docs chat</code> List, read or append agent coordination messages (.chat/)</summary><pre>ogt docs chat [flags]
+
+Flags:
+      --agent string   message author (canonical agent id or human)
+      --append         append a message
+      --body string    message body
+  -h, --help           help for chat
+      --json           JSON output
+      --list           list messages (default when neither --read nor --append is supplied)
+      --path string    address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --read string    print a message file
+      --root string    ORC monorepo root
+      --slug string    message slug [a-z0-9-]
+      --type string    message type: note|ask|answer|handoff|blocker</pre></details><details id="docs-claim"><summary><code>ogt docs claim</code> Take ownership of an available card, optionally with an exclusive swarm lease</summary><pre>ogt docs claim [flags]
+
+Flags:
+      --agent string   canonical agent id
+  -h, --help           help for claim
+      --json           JSON output
+      --path string    address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --root string    ORC monorepo root
+      --swarm string   exclusive swarm lease JSON file with agent and session details
+      --write          perform the claim (default dry-run)</pre></details><details id="docs-claims"><summary><code>ogt docs claims</code> List card ownership and swarm sessions, optionally reap stale ordinary claims</summary><pre>ogt docs claims [flags]
+
+Flags:
+  -h, --help          help for claims
+      --json          JSON output
+      --path string   epic scope (optional)
+      --reap          only stale claims
+      --root string   ORC monorepo root
+      --write         delete with --reap (default dry-run)</pre></details><details id="docs-columns"><summary><code>ogt docs columns</code> Print the closed .todo status column enum (folder path = status)</summary><pre>ogt docs columns [flags]
+
+Flags:
+  -h, --help   help for columns
+      --json   JSON output</pre></details><details id="docs-goals"><summary><code>ogt docs goals</code> Derive X/Y progress from task.md acceptance checkboxes (.goals.&lt;X&gt;.&lt;Y&gt;)</summary><pre>ogt docs goals [flags]
+
+Flags:
+  -h, --help          help for goals
+      --json          JSON output
+      --path string   address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --root string   ORC monorepo root
+      --write         write the derived .goals file (removing stale ones)</pre></details><details id="docs-guard"><summary><code>ogt docs guard</code> Structural .todo checks + coordination dotfiles + protected-path git diff policy</summary><pre>ogt docs guard [flags]
+
+Flags:
+      --allow-planning   protected card edits are warnings only
+      --diff             check git diff for protected cards
+  -h, --help             help for guard
+      --json             JSON output
+      --root string      ORC monorepo root
+      --strict           exit 1 on error-severity issues
+      --structure        check .todo shape under docs/ (default true)</pre></details><details id="docs-ls"><summary><code>ogt docs ls</code> List product files and dirs at path (skip dot-meta)</summary><pre>ogt docs ls [flags]
+
+Flags:
+  -h, --help          help for ls
+      --json          JSON output
+      --path string   address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --root string   ORC monorepo root</pre></details><details id="docs-move"><summary><code>ogt docs move</code> Move a task between .todo/&lt;status&gt;/ columns (column = status)</summary><pre>ogt docs move [flags]
+
+Flags:
+      --approved      human performed or ordered this human-only transition
+  -h, --help          help for move
+      --json          JSON output
+      --path string   address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --root string   ORC monorepo root
+      --task string   task dir, status/slug, or slug under --path epic
+      --to string     target status column
+      --write         perform the move (default dry-run)</pre></details><details id="docs-next"><summary><code>ogt docs next</code> Assigned work: one agent's actionable list, or the whole board (--all)</summary><pre>ogt docs next (--agent &lt;name&gt; | --all) [flags]
+
+Flags:
+      --agent string   canonical agent id (see ogt agents list)
+      --all            every assignment regardless of agent
+  -h, --help           help for next
+      --json           JSON output
+      --path string    epic scope (optional; default whole docs tree)
+      --reap           reclaim stale claims before listing
+      --root string    ORC monorepo root
+      --write          delete with --reap (default dry-run)</pre></details><details id="docs-references"><summary><code>ogt docs references</code> Check rooted docs and status-independent task references</summary><pre>ogt docs references [flags]
+
+Flags:
+      --allow-file string   checked-in source&lt;TAB&gt;reference&lt;TAB&gt;reason allowlist
+  -h, --help                help for references
+      --json                JSON report
+      --root string         repository root
+      --strict              fail on broken references without a same-line retirement marker, and on stale allowlist entries</pre></details><details id="docs-release"><summary><code>ogt docs release</code> Release an agent's ownership claim on a card</summary><pre>ogt docs release [flags]
+
+Flags:
+      --agent string    canonical agent id
+  -h, --help            help for release
+      --json            JSON output
+      --path string     address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --root string     ORC monorepo root
+      --run-id string   exact active swarm run id, required for swarm claims
+      --write           perform the release (default dry-run)</pre></details><details id="docs-resolve-ref"><summary><code>ogt docs resolve-ref</code> Print the current absolute path for a task reference</summary><pre>ogt docs resolve-ref &lt;task-reference&gt; [flags]
+
+Flags:
+  -h, --help            help for resolve-ref
+      --root string     repository root
+      --source string   source document address, to disambiguate an epic-local task</pre></details><details id="docs-status"><summary><code>ogt docs status</code> Epic roles present + .todo column counts</summary><pre>ogt docs status [flags]
+
+Flags:
+  -h, --help          help for status
+      --json          JSON output
+      --md-report     render Markdown status report
+      --path string   address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --recursive     walk nested epics
+      --root string   ORC monorepo root</pre></details><details id="docs-todo"><summary><code>ogt docs todo</code> List .todo/&lt;status&gt;/&lt;slug&gt; tasks (status from path)</summary><pre>ogt docs todo [flags]
+
+Flags:
+      --all             include done/archived/closed/…
+      --file-uri        use file:// scheme in links for IDEs (default true)
+  -h, --help            help for todo
+      --json            JSON output
+      --md-report       render Markdown Kanban report
+      --path string     address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --recursive       include nested epics' boards
+      --root string     ORC monorepo root
+      --status string   comma-separated status columns</pre></details><details id="docs-tree"><summary><code>ogt docs tree</code> Tree of epic roots (feature.md / .todo markers)</summary><pre>ogt docs tree [flags]
+
+Flags:
+      --depth int     max walk depth (0 = unlimited)
+  -h, --help          help for tree
+      --json          JSON output
+      --path string   address in this checkout's docs, e.g. feature/campaigns/ui or docs/feature/campaigns/ui (default: all docs)
+      --root string   ORC monorepo root</pre></details><h2>ogt agents</h2><details id="agents-check"><summary><code>ogt agents check</code> Fail if a generated agent copy diverges from its canonical source</summary><pre>ogt agents check [flags]
+
+Flags:
+  -h, --help            help for check
+      --json            JSON output
+      --root string     ORC monorepo root
+      --warn-as-error   treat warnings as failures</pre></details><details id="agents-list"><summary><code>ogt agents list</code> List canonical agents and their generated outputs</summary><pre>ogt agents list [flags]
+
+Flags:
+  -h, --help          help for list
+      --json          JSON output
+      --root string   ORC monorepo root</pre></details><details id="agents-sync"><summary><code>ogt agents sync</code> Regenerate .claude/.opencode/.codex/.agents agent files from docs/agents</summary><pre>ogt agents sync [flags]
+
+Flags:
+  -h, --help          help for sync
+      --root string   ORC monorepo root
+      --write         write the generated files (default dry-run)</pre></details><h2>ogt skills</h2><details id="skills-check"><summary><code>ogt skills check</code> Fail on deterministic skill defects (no description, dead refs)</summary><pre>ogt skills check [flags]
+
+Flags:
+  -h, --help            help for check
+      --json            JSON output
+      --root string     ORC monorepo root
+      --warn-as-error   treat warnings as failures</pre></details><details id="skills-list"><summary><code>ogt skills list</code> List every discovered skill with its source</summary><pre>ogt skills list [flags]
+
+Flags:
+  -h, --help          help for list
+      --json          JSON output
+      --root string   ORC monorepo root</pre></details><section class="prose" id="build"><h2>Build from a checkout</h2>
+<p>The <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/go.mod">module</a> declares Go 1.26.0 and selects Go 1.27.3. Use Go 1.27.3 to reproduce the tested setup. The first build needs access to public Go dependencies or a populated module cache. Run from the repository root.</p>
+<pre><code class="language-sh">(cd tools &amp;&amp; go mod verify &amp;&amp; go test ./... &amp;&amp; go build -trimpath -o bin/ogt ./cmd)
+(cd tools/markdown-kanban &amp;&amp; go test ./...)
+export PATH=&quot;$PWD/tools/bin:$PATH&quot;
+ogt --help
+ogt docs --help
+</code></pre>
+<p>Keep <a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools/markdown-kanban">markdown-kanban</a> alongside the parent module. The local <code>replace</code> in <code>tools/go.mod</code> points there. Its separate module boundary means the parent test command skips its tests. The registry loads the real <a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools/commands/docs">docs</a>, <a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools/commands/agents">agents</a> and <a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/tools/commands/skills">skills</a> packages through a small public entry point. Set a build label with <code>go build -ldflags &quot;-X main.Version=local&quot; -o bin/ogt ./cmd</code> inside <code>tools/</code>.</p>
+<h2>Inspect before writing</h2>
+<pre><code class="language-sh">ogt docs areas --root examples
+ogt docs tree --root examples
+ogt docs columns
+ogt docs todo --root examples --recursive --all
+ogt docs status --root examples --recursive
+ogt docs board --root examples --json
+ogt docs resolve-ref &#39;&lt;task&gt;/save-page/task.md&#39; --root examples
+ogt docs guard --root examples --structure
+ogt docs next --root examples --all
+ogt docs claims --root examples
+</code></pre>
+<p><code>--root</code> points to the directory containing <code>docs/</code>. Pass it explicitly for nested workspaces. A task reference follows a slug across moves. Use <code>--source</code> to disambiguate a local reference. The sample contains one intentionally stale ordinary claim, so the structural guard warns. A missing matching claim for a swarm lease is an error.</p>
+<p>Use <code>ogt docs guard --diff --strict</code> inside a working Git checkout to inspect changes to protected paths. Review proposed moves without <code>--write</code> first. Approval flags record a human decision and cannot authenticate the person who made it. The <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/internal/docsindex/move.go">transition map</a> is authoritative.</p>
+<h2>Inspect and render roles</h2>
+<pre><code class="language-sh">ogt skills list --root .
+ogt skills check --root .
+ogt agents list --root .
+lab=$(mktemp -d)
+cp -R docs &quot;$lab/&quot;
+ogt agents sync --root &quot;$lab&quot;
+ogt agents sync --root &quot;$lab&quot; --write
+ogt agents check --root &quot;$lab&quot;
+</code></pre>
+<p>Edit <code>docs/agents/&lt;role&gt;/AGENT.md</code>, including permissions and model preferences, before generating any project configuration. Sync renders Claude and OpenCode Markdown, Codex TOML and plugin Markdown in <code>.claude/agents</code>, <code>.opencode/agents</code>, <code>.codex/agents</code> and <code>.agents/plugins/orc/agents</code>. The public checkout tracks canonical definitions only. Running <code>agents check</code> before sync reports missing outputs. Run sync in the disposable copy first and inspect the diff before adopting generated files. Rendering does not launch a model.</p>
+<h2>Compatibility</h2>
+<p>The public skill scanner also reads top-level <code>skills/</code>. The original harness directories and <code>docs/skills</code> remain supported. Legacy path mappings, some help examples and historical test paths reflect upstream checkout conventions. Use this guide for standalone commands. No monorepo Make targets, product configuration, content checks, sprite tools, remote orchestration or deployment commands are bundled. The release package retains local task shipping records. Moving to <code>done-and-shipped</code> writes a local ledger and makes no external release.</p>
+</section></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>

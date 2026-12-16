@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ast-grep · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
+ <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" aria-current="page">Skills</a><a href="/orc-docs/agents/" >Agents</a><a href="/orc-docs/ogt/" >OGT commands</a><a href="/orc-docs/examples/" >Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
+ <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><section class="detail"><a class="back" href="/orc-docs/skills/">← All skills</a><div class="intro"><div class="eyebrow">Skill</div><h1>ast-grep</h1><p>Guide for writing ast-grep rules to perform structural code search and analysis. Use when users need to search codebases using Abstract Syntax Tree (AST) patterns, find specific code structures, or perform complex code queries that go beyond simple text search. This skill should be used when users ask to search for code patterns, find specific language constructs, or locate code with particular structural characteristics.</p></div><div class="shell"><code tabindex="0">npx skills add OpenRollClient/orc-docs --skill ast-grep</code><button class="copy" type="button" aria-label="Copy command for ast-grep"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg><span>Copy</span></button></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/skills/ast-grep/SKILL.md">View SKILL.md on GitHub ↗</a></p><div class="prose"><h2>Overview</h2>
+<p>This skill helps translate natural language queries into ast-grep rules for structural code search. ast-grep uses Abstract Syntax Tree (AST) patterns to match code based on its structure rather than just text, enabling powerful and precise code search across large codebases.</p>
+<h2>When to Use This Skill</h2>
+<p>Use this skill when users:</p>
+<ul>
+<li>Need to search for code patterns using structural matching (e.g., &quot;find all async functions that don&#39;t have error handling&quot;)</li>
+<li>Want to locate specific language constructs (e.g., &quot;find all function calls with specific parameters&quot;)</li>
+<li>Request searches that require understanding code structure rather than just text</li>
+<li>Ask to search for code with particular AST characteristics</li>
+<li>Need to perform complex code queries that traditional text search cannot handle</li>
+</ul>
+<h2>General Workflow</h2>
+<p>Follow this process to help users write effective ast-grep rules:</p>
+<h3>Step 1: Understand the Query</h3>
+<p>Clearly understand what the user wants to find. Ask clarifying questions if needed:</p>
+<ul>
+<li>What specific code pattern or structure are they looking for?</li>
+<li>Which programming language?</li>
+<li>Are there specific edge cases or variations to consider?</li>
+<li>What should be included or excluded from matches?</li>
+</ul>
+<h3>Step 2: Create Example Code</h3>
+<p>Write a simple code snippet that represents what the user wants to match. Save this to a temporary file for testing.</p>
+<p><strong>Example:</strong>
+If searching for &quot;async functions that use await&quot;, create a test file:</p>
+<pre><code class="language-javascript">// test_example.js
+async function example() {
+  const result = await fetchData();
+  return result;
+}
+</code></pre>
+<h3>Step 3: Write the ast-grep Rule</h3>
+<p>Translate the pattern into an ast-grep rule. Start simple and add complexity as needed.</p>
+<p><strong>Key principles:</strong></p>
+<ul>
+<li>Always use <code>stopBy: end</code> for relational rules (<code>inside</code>, <code>has</code>) to ensure search goes to the end of the direction</li>
+<li>Use <code>pattern</code> for simple structures</li>
+<li>Use <code>kind</code> with <code>has</code>/<code>inside</code> for complex structures</li>
+<li>Break complex queries into smaller sub-rules using <code>all</code>, <code>any</code>, or <code>not</code></li>
+</ul>
+<p><strong>Example rule file (test_rule.yml):</strong></p>
+<pre><code class="language-yaml">id: async-with-await
+language: javascript
+rule:
+  kind: function_declaration
+  has:
+    pattern: await $EXPR
+    stopBy: end
+</code></pre>
+<p>See <code>references/rule_reference.md</code> for comprehensive rule documentation.</p>
+<h3>Step 4: Test the Rule</h3>
+<p>Use ast-grep CLI to verify the rule matches the example code. There are two main approaches:</p>
+<p><strong>Option A: Test with inline rules (for quick iterations)</strong></p>
+<pre><code class="language-bash">echo &quot;async function test() { await fetch(); }&quot; | ast-grep scan --inline-rules &quot;id: test
+language: javascript
+rule:
+  kind: function_declaration
+  has:
+    pattern: await \$EXPR
+    stopBy: end&quot; --stdin
+</code></pre>
+<p><strong>Option B: Test with rule files (recommended for complex rules)</strong></p>
+<pre><code class="language-bash">ast-grep scan --rule test_rule.yml test_example.js
+</code></pre>
+<p><strong>Debugging if no matches:</strong></p>
+<ol>
+<li>Simplify the rule (remove sub-rules)</li>
+<li>Add <code>stopBy: end</code> to relational rules if not present</li>
+<li>Use <code>--debug-query</code> to understand the AST structure (see below)</li>
+<li>Check if <code>kind</code> values are correct for the language</li>
+<li>For zero matches from <code>run --pattern</code> (not rules), see the &quot;Zero Matches?&quot; tip below</li>
+</ol>
+<h3>Step 5: Search the Codebase</h3>
+<p>Once the rule matches the example code correctly, search the actual codebase:</p>
+<p><strong>For simple pattern searches:</strong></p>
+<pre><code class="language-bash">ast-grep run --pattern &#39;console.log($ARG)&#39; --lang javascript /path/to/project
+</code></pre>
+<p><strong>For complex rule-based searches:</strong></p>
+<pre><code class="language-bash">ast-grep scan --rule my_rule.yml /path/to/project
+</code></pre>
+<p><strong>For inline rules (without creating files):</strong></p>
+<pre><code class="language-bash">ast-grep scan --inline-rules &quot;id: my-rule
+language: javascript
+rule:
+  pattern: \$PATTERN&quot; /path/to/project
+</code></pre>
+<h2>ast-grep CLI Commands</h2>
+<h3>Inspect Code Structure (--debug-query)</h3>
+<p>Dump the AST structure to understand how code is parsed:</p>
+<pre><code class="language-bash">ast-grep run --pattern &#39;async function example() { await fetch(); }&#39; \
+  --lang javascript \
+  --debug-query=cst
+</code></pre>
+<p><strong>Available formats:</strong></p>
+<ul>
+<li><code>cst</code>: Concrete Syntax Tree (shows all nodes including punctuation)</li>
+<li><code>ast</code>: Abstract Syntax Tree (shows only named nodes)</li>
+<li><code>pattern</code>: Shows how ast-grep interprets your pattern</li>
+</ul>
+<p><strong>Use this to:</strong></p>
+<ul>
+<li>Find the correct <code>kind</code> values for nodes</li>
+<li>Understand the structure of code you want to match</li>
+<li>Debug why patterns aren&#39;t matching</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">## See the structure of your target code
+ast-grep run --pattern &#39;class User { constructor() {} }&#39; \
+  --lang javascript \
+  --debug-query=cst
+
+## See how ast-grep interprets your pattern
+ast-grep run --pattern &#39;class $NAME { $$$BODY }&#39; \
+  --lang javascript \
+  --debug-query=pattern
+</code></pre>
+<h3>Test Rules (scan with --stdin)</h3>
+<p>Test a rule against code snippet without creating files:</p>
+<pre><code class="language-bash">echo &quot;const x = await fetch();&quot; | ast-grep scan --inline-rules &quot;id: test
+language: javascript
+rule:
+  pattern: await \$EXPR&quot; --stdin
+</code></pre>
+<p><strong>Add --json for structured output:</strong></p>
+<pre><code class="language-bash">echo &quot;const x = await fetch();&quot; | ast-grep scan --inline-rules &quot;...&quot; --stdin --json
+</code></pre>
+<h3>Search with Patterns (run)</h3>
+<p>Simple pattern-based search for single AST node matches:</p>
+<pre><code class="language-bash">## Basic pattern search
+ast-grep run --pattern &#39;console.log($ARG)&#39; --lang javascript .
+
+## Search specific files
+ast-grep run --pattern &#39;class $NAME&#39; --lang python /path/to/project
+
+## JSON output for programmatic use
+ast-grep run --pattern &#39;function $NAME($$$)&#39; --lang javascript --json .
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Simple, single-node matches</li>
+<li>Quick searches without complex logic</li>
+<li>When you don&#39;t need relational rules (inside/has)</li>
+</ul>
+<h3>Reading <code>--json</code> Output</h3>
+<p><code>--json</code> prints a bare JSON <strong>array</strong> of matches (no <code>matches</code> wrapper). For pattern <code>foo($ARG, $$$REST)</code>:</p>
+<pre><code class="language-json">[{
+  &quot;text&quot;: &quot;foo(\&quot;value\&quot;, 1, 2)&quot;,
+  &quot;file&quot;: &quot;src/app.js&quot;,
+  &quot;range&quot;: { &quot;start&quot;: { &quot;line&quot;: 41, &quot;column&quot;: 10 }, &quot;end&quot;: { &quot;line&quot;: 41, &quot;column&quot;: 27 } },
+  &quot;metaVariables&quot;: {
+    &quot;single&quot;: { &quot;ARG&quot;: { &quot;text&quot;: &quot;\&quot;value\&quot;&quot; } },
+    &quot;multi&quot;: { &quot;REST&quot;: [ { &quot;text&quot;: &quot;1&quot; }, { &quot;text&quot;: &quot;2&quot; } ] }
+  }
+}]
+</code></pre>
+<p><code>scan --json</code> uses the same schema.</p>
+<p>(Each match also includes <code>lines</code> and <code>language</code>.) <code>range.start.line</code> is 0-based. Named metavariables (<code>$ARG</code>) land in <code>single</code>, list metavariables (<code>$$$REST</code>) in <code>multi</code> as a list (empty if nothing captured). Extract with jq:</p>
+<pre><code class="language-bash">ast-grep run --pattern &#39;foo($ARG)&#39; --lang javascript --json . \
+  | jq -r &#39;.[] | &quot;\(.file):\(.range.start.line + 1): \(.metaVariables.single.ARG.text)&quot;&#39;
+</code></pre>
+<h3>Search with Rules (scan)</h3>
+<p>YAML rule-based search for complex structural queries:</p>
+<pre><code class="language-bash">## With rule file
+ast-grep scan --rule my_rule.yml /path/to/project
+
+## With inline rules
+ast-grep scan --inline-rules &quot;id: find-async
+language: javascript
+rule:
+  kind: function_declaration
+  has:
+    pattern: await \$EXPR
+    stopBy: end&quot; /path/to/project
+
+## JSON output
+ast-grep scan --rule my_rule.yml --json /path/to/project
+</code></pre>
+<p><strong>When to use:</strong></p>
+<ul>
+<li>Complex structural searches</li>
+<li>Relational rules (inside, has, precedes, follows)</li>
+<li>Composite logic (all, any, not)</li>
+<li>When you need the power of full YAML rules</li>
+</ul>
+<p><strong>Tip:</strong> For relational rules (inside/has), always add <code>stopBy: end</code> to ensure complete traversal.</p>
+<h2>Tips for Writing Effective Rules</h2>
+<h3>Always Use stopBy: end</h3>
+<p>For relational rules, always use <code>stopBy: end</code> unless there&#39;s a specific reason not to:</p>
+<pre><code class="language-yaml">has:
+  pattern: await $EXPR
+  stopBy: end
+</code></pre>
+<p>This ensures the search traverses the entire subtree rather than stopping at the first non-matching node.</p>
+<h3>Start Simple, Then Add Complexity</h3>
+<p>Begin with the simplest rule that could work:</p>
+<ol>
+<li>Try a <code>pattern</code> first</li>
+<li>If that doesn&#39;t work, try <code>kind</code> to match the node type</li>
+<li>Add relational rules (<code>has</code>, <code>inside</code>) as needed</li>
+<li>Combine with composite rules (<code>all</code>, <code>any</code>, <code>not</code>) for complex logic</li>
+</ol>
+<h3>Use the Right Rule Type</h3>
+<ul>
+<li><strong>Pattern</strong>: For simple, direct code matching (e.g., <code>console.log($ARG)</code>)</li>
+<li><strong>Kind + Relational</strong>: For complex structures (e.g., &quot;function containing await&quot;)</li>
+<li><strong>Composite</strong>: For logical combinations (e.g., &quot;function with await but not in try-catch&quot;)</li>
+</ul>
+<h3>Debug with AST Inspection</h3>
+<p>When rules don&#39;t match:</p>
+<ol>
+<li>Use <code>--debug-query=cst</code> to see the actual AST structure</li>
+<li>Check if metavariables are being detected correctly</li>
+<li>Verify the node <code>kind</code> matches what you expect</li>
+<li>Ensure relational rules are searching in the right direction</li>
+</ol>
+<h3>Zero Matches? Patterns Match Whole AST Nodes</h3>
+<p><code>run --pattern</code> matches complete AST nodes, not text substrings, so zero matches can mean &quot;code absent&quot; or &quot;pattern has the wrong node shape&quot;:</p>
+<ul>
+<li>Qualified paths are whole nodes: <code>env::var($ENV)</code> does NOT match <code>std::env::var(&quot;X&quot;)</code>. Try both bare and fully-qualified forms, or use <code>$$$</code> to absorb extra intermediate nodes.</li>
+<li>To tell them apart: test the pattern on a snippet known to contain the code, and inspect how ast-grep parsed it with <code>--debug-query=pattern</code> (works for <code>run</code>, not just <code>scan</code>/rules). For zero matches from rules instead, follow the Step 4 debugging checklist.</li>
+</ul>
+<h3>Escaping in Inline Rules</h3>
+<p>When using <code>--inline-rules</code>, escape metavariables in shell commands:</p>
+<ul>
+<li>Use <code>\$VAR</code> instead of <code>$VAR</code> (shell interprets <code>$</code> as variable)</li>
+<li>Or use single quotes: <code>&#39;$VAR&#39;</code> works in most shells</li>
+</ul>
+<p><strong>Example:</strong></p>
+<pre><code class="language-bash">## Correct: escaped $
+ast-grep scan --inline-rules &quot;rule: {pattern: &#39;console.log(\$ARG)&#39;}&quot; .
+
+## Or use single quotes
+ast-grep scan --inline-rules &#39;rule: {pattern: &quot;console.log($ARG)&quot;}&#39; .
+</code></pre>
+<h2>Common Use Cases</h2>
+<h3>Find Functions with Specific Content</h3>
+<p>Find async functions that use await:</p>
+<pre><code class="language-bash">ast-grep scan --inline-rules &quot;id: async-await
+language: javascript
+rule:
+  all:
+    - kind: function_declaration
+    - has:
+        pattern: await \$EXPR
+        stopBy: end&quot; /path/to/project
+</code></pre>
+<h3>Find Code Inside Specific Contexts</h3>
+<p>Find console.log inside class methods:</p>
+<pre><code class="language-bash">ast-grep scan --inline-rules &quot;id: console-in-class
+language: javascript
+rule:
+  pattern: console.log(\$\$\$)
+  inside:
+    kind: method_definition
+    stopBy: end&quot; /path/to/project
+</code></pre>
+<h3>Find Code Missing Expected Patterns</h3>
+<p>Find async functions without try-catch:</p>
+<pre><code class="language-bash">ast-grep scan --inline-rules &quot;id: async-no-trycatch
+language: javascript
+rule:
+  all:
+    - kind: function_declaration
+    - has:
+        pattern: await \$EXPR
+        stopBy: end
+    - not:
+        has:
+          pattern: try { \$\$\$ } catch (\$E) { \$\$\$ }
+          stopBy: end&quot; /path/to/project
+</code></pre>
+<h2>Resources</h2>
+<h3>references/</h3>
+<p>Contains detailed documentation for ast-grep rule syntax:</p>
+<ul>
+<li><code>rule_reference.md</code>: Comprehensive ast-grep rule documentation covering atomic rules, relational rules, composite rules, and metavariables</li>
+</ul>
+<p>Load these references when detailed rule syntax information is needed.</p>
+</div></section></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>

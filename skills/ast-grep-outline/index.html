@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ast-grep-outline · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
+ <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" aria-current="page">Skills</a><a href="/orc-docs/agents/" >Agents</a><a href="/orc-docs/ogt/" >OGT commands</a><a href="/orc-docs/examples/" >Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
+ <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><section class="detail"><a class="back" href="/orc-docs/skills/">← All skills</a><div class="intro"><div class="eyebrow">Skill</div><h1>ast-grep-outline</h1><p>Use when exploring or modifying a codebase and you need a cheap structural map of files, directories, imports, exports, or direct members before reading full source.</p></div><div class="shell"><code tabindex="0">npx skills add OpenRollClient/orc-docs --skill ast-grep-outline</code><button class="copy" type="button" aria-label="Copy command for ast-grep-outline"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></svg><span>Copy</span></button></div><p><a class="" href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/skills/ast-grep-outline/SKILL.md">View SKILL.md on GitHub ↗</a></p><div class="prose"><p><code>ast-grep outline</code> prints a compact structural map of source code with line
+numbers: top-level <strong>items</strong> (imports, functions, classes, structs,
+interfaces, modules, enums) and their direct <strong>members</strong> (fields, methods,
+constructors, enum variants). It is a local, syntax-only view — cheap enough
+to run before any full file read.</p>
+<p>Read code in stages: find candidate files with search or file names, outline
+them, then open only the source range the outline points to. Defaults adapt to
+input: a file shows its local structure with member digests; a directory shows
+only its exported surface as grouped names.</p>
+<h2>When To Use It</h2>
+<p><strong>Understand a file before editing.</strong> Get a table of contents, dependencies,
+and public entry points before reading implementation details:</p>
+<pre><code class="language-shell">ast-grep outline &lt;file&gt;
+ast-grep outline &lt;file&gt; --items imports
+ast-grep outline &lt;file&gt; --items exports
+</code></pre>
+<p><strong>Map an unfamiliar directory.</strong> Scan the public surface of a subtree, then
+narrow by symbol type when you know what you are looking for:</p>
+<pre><code class="language-shell">ast-grep outline &lt;dir&gt; --items exports
+ast-grep outline &lt;dir&gt; --type struct,enum,function
+</code></pre>
+<p><strong>Zoom into a known symbol.</strong> After search finds a likely name, list its
+members with line numbers instead of reading the whole body:</p>
+<pre><code class="language-shell">ast-grep outline &lt;file&gt; --match &lt;symbol&gt; --type class --view expanded
+</code></pre>
+<p><strong>Trace dependency direction.</strong> Find which files import a package or module to
+decide where a change belongs:</p>
+<pre><code class="language-shell">ast-grep outline &lt;dir&gt; --items imports --view signatures
+</code></pre>
+<p><strong>Review changed files after editing.</strong> Git tells you what changed; outline
+summarizes the resulting structure and public surface:</p>
+<pre><code class="language-shell">ast-grep outline $(git diff --name-only HEAD) --items exports
+</code></pre>
+<h2>Argument Guide</h2>
+<ul>
+<li><code>--items &lt;KIND&gt;</code> selects top-level items: <code>structure</code> for local declarations
+(file default), <code>exports</code> for public API (directory default), <code>imports</code> for
+dependencies, <code>all</code> when import/export edges matter together.</li>
+<li><code>--view &lt;VIEW&gt;</code> controls detail, from least to most: <code>names</code> for directory
+scans, <code>signatures</code> for one line per item, <code>digest</code> for signatures plus
+member names, <code>expanded</code> for one line per member with its line number.</li>
+<li><code>--match &lt;REGEX&gt;</code> filters top-level items by name or signature. Rust regex,
+case-sensitive; it never matches members.</li>
+<li><code>--type &lt;TYPE[,TYPE...]&gt;</code> keeps only some top-level symbol types, such as
+<code>--type class,function</code>. Member types like <code>method,field</code> never match
+top-level items.</li>
+<li><code>--pub-members</code> hides private members when the view prints members.</li>
+<li><code>--json=stream</code> emits one JSON object per file with precise ranges. Use it
+only to pipe or post-process entries; prefer text for navigation.</li>
+</ul>
+<h2>Limits</h2>
+<p><code>outline</code> shows local syntax structure. It does not resolve references, infer
+types, follow re-export chains, or build a call graph. Use <code>ast-grep run</code>,
+<code>rg</code>, or compiler-backed tools for those questions, then outline the candidate
+files they surface.</p>
+</div></section></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>

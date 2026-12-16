@@ -1,0 +1,172 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Worked examples · OpenRollClient</title><link rel="icon" href="/orc-docs/brand/orc.webp"><link rel="stylesheet" href="/orc-docs/style.css"><script defer src="/orc-docs/app.js"></script></head>
+ <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap bar"><a class="brand" href="/orc-docs/"><img src="/orc-docs/brand/orc.webp" width="38" height="38" alt="">OpenRollClient <span>Docs</span></a><nav aria-label="Documentation"><a href="/orc-docs/skills/" >Skills</a><a href="/orc-docs/agents/" >Agents</a><a href="/orc-docs/ogt/" >OGT commands</a><a href="/orc-docs/examples/" aria-current="page">Examples</a><a href="/orc-docs/downloads/" >Downloads</a></nav><a class="github" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a></div></header>
+ <main id="main" class="wrap"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" id="query" aria-label="Search documentation" placeholder="Search skills, agents, commands and examples" autocomplete="off"><kbd>/</kbd></div><div id="results" hidden></div><div id="content"><div class="intro"><div class="eyebrow">Board walkthrough</div><h1>Worked examples</h1><p>Practice in a disposable workspace. Start with the setup below before running individual exercises.</p></div><div class="toc"><a class="" href="#bookmark">Approve and ship a bookmark guide</a><a class="" href="#library">Resolve a library decision</a><a class="" href="#claim">Recover an abandoned ordinary claim</a><a class="" href="#lease">Reproduce a conflicting glossary reservation</a><a class="" href="#dotfiles">File ownership and lifetime</a></div><div class="prose"><p><a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/OGT.md">Build OGT and put it on PATH</a> first. The four boards share one fictional workspace with seven cards and a <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/examples/guide/README.md">reader guide</a>. The old timestamps and demo identities are fixed test inputs. Keep the originals unchanged. Run the following from the repository root in Bash, then keep the same shell for all four exercises.</p>
+<pre><code class="language-sh">lab=$(mktemp -d)
+cp -R examples/docs examples/guide &quot;$lab/&quot;
+cp -R docs/agents docs/rules &quot;$lab/docs/&quot;
+cp examples/lease.json &quot;$lab/&quot;
+cd &quot;$lab&quot;
+git init -q
+d() { ogt docs &quot;$@&quot; --root .; }
+d board --json
+d references --strict
+d guard --structure
+d next --all
+</code></pre>
+<p>One stale-claim warning is intentional. The extra agent and rule folders let OGT validate names. The commands below change files inside the temporary directory only. No workers run.</p>
+<h2 id="bookmark">1. Approve and ship a bookmark guide</h2>
+<p><a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/examples/docs/reading/bookmarks/.todo/draft/save-page/task.md">Save page</a> starts with two unchecked criteria and a request for approval. This simulation assumes a reviewer already tested both criteria on an existing guide. Record those observations <strong>while the card is a draft</strong>. Only the designated human can approve the gated moves in a real project.</p>
+<pre><code class="language-sh">p=reading/bookmarks/.todo/draft/save-page
+d goals --path &quot;$p&quot;
+sed &#39;s/\[ \]/[x]/g&#39; &quot;docs/$p/task.md&quot; &gt; checked.md
+mv checked.md &quot;docs/$p/task.md&quot;
+d goals --path &quot;$p&quot; --write
+rm &quot;docs/$p/.needs.human.approval&quot;
+move_page() { d move --path reading/bookmarks --task save-page --to &quot;$@&quot;; }
+move_page pending --approved
+move_page pending --approved --write
+move_page in-progress --write
+move_page done-in-review --write
+move_page done --approved --write
+move_page done-and-shipped --approved --write
+d resolve-ref &#39;&lt;task&gt;/save-page/task.md&#39;
+cat docs/project/release/ship-log.jsonl
+</code></pre>
+<p>Expect <code>.goals.02.02</code> and one local ledger record. On a real sealed card, keep evidence in a companion. If an unfinished counter blocks review, report it to the owner and arrange an authorized revision. Never edit sealed checkboxes or fabricate completion to silence a warning.</p>
+<h2 id="library">2. Resolve a library decision</h2>
+<p><a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/examples/docs/library/returns/.todo/blocked/night-return">Night returns</a> depends on the accepted <a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/examples/docs/library/returns/.todo/done/return-slot">return slot</a>. The remaining blockers are a desk decision, confirmation of hours and a link check.</p>
+<pre><code class="language-sh">p=library/returns/.todo/blocked/night-return
+d chat --path &quot;$p&quot; --list
+d chat --path &quot;$p&quot; --read 1700000000000.docs-board-verifier.ask.cutoff.md
+d chat --path &quot;$p&quot; --append --agent human --type answer --slug cutoff --body &quot;In this sample midnight starts a new day.&quot;
+</code></pre>
+<p>Assume the sample desk confirmed the hours and the reviewer checked the links. Close only those explicit requests and return the card to the queue.</p>
+<pre><code class="language-sh">rm &quot;docs/$p/.questions.docs-board-verifier.human.cutoff&quot; &quot;docs/$p/.needs.human.cutoff&quot;
+rm &quot;docs/$p/.needs.agent.docs-board-verifier.check-links&quot; &quot;docs/$p/.needs.action.confirm-hours&quot;
+rm docs/library/returns/human-report.md
+d move --path library/returns --task night-return --to pending --write
+d status --path library/returns
+</code></pre>
+<p>The dependency marker stays with the card. The answer travels in its local chat folder.</p>
+<h2 id="claim">3. Recover an abandoned ordinary claim</h2>
+<p><a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/examples/docs/publishing/index/.todo/in-progress/title-links">Chapter links</a> carries an old claim. Inspect the proposed cleanup first. The <a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/examples/docs/publishing/index/.todo/done-in-review/link-labels">link labels</a> review stays assigned independently.</p>
+<pre><code class="language-sh">d claims --reap
+d claims --reap --write
+p=publishing/index/.todo/in-progress/title-links
+d next --agent docs-board-verifier
+d claim --path &quot;$p&quot; --agent docs-board-verifier --write
+d release --path &quot;$p&quot; --agent docs-board-verifier --write
+d claims
+</code></pre>
+<p>Only the stale ordinary claim is reaped. A scoped lease survives the same operation.</p>
+<h2 id="lease">4. Reproduce a conflicting glossary reservation</h2>
+<p><a href="https://github.com/OpenRollClient/orc-docs/tree/v0.1.0/examples/docs/editing/glossary/.todo/pending/terms">Terms</a> reserves <code>guide/terms.md</code>. Inspect the <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/examples/lease.json">request</a> and compare it with the stored <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/examples/docs/editing/glossary/.todo/pending/terms/.swarm.json">.swarm.json</a>. The generated companion adds the matching claim filename.</p>
+<pre><code class="language-sh">p=editing/glossary/.todo/pending/terms
+d release --path &quot;$p&quot; --agent docs-board-verifier --run-id demo-run --write
+d claim --path &quot;$p&quot; --swarm lease.json --write
+sed &#39;s/demo-/second-/g&#39; lease.json &gt; second.json
+d claim --path editing/glossary/.todo/pending/cross-links --swarm second.json --write
+</code></pre>
+<p>The last command should fail with <code>conflicting reservation</code>. A second owner cannot reserve the same path or an ancestor or descendant. Release the original reservation with the matching agent and run, then retry.</p>
+<pre><code class="language-sh">d release --path &quot;$p&quot; --agent docs-board-verifier --run-id demo-run --write
+p=editing/glossary/.todo/pending/cross-links
+d claim --path &quot;$p&quot; --swarm second.json --write
+d release --path &quot;$p&quot; --agent docs-board-verifier --run-id second-run --write
+d guard --structure --strict
+</code></pre>
+<p>Expect a clean structural guard. The sandbox remains available for inspection. Return to the repository with <code>cd -</code>.</p>
+<h2 id="dotfiles">File ownership and lifetime</h2>
+<p>The project tracks durable Markdown. The board column is the task folder’s parent. A move carries its companions and markers together.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Producer and edit policy</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>feature.md</code></td>
+<td>Human owner sets the target. Change only during authorized co-planning.</td>
+<td>Tracked for the life of the feature</td>
+</tr>
+<tr>
+<td><code>plan.md</code>, <code>status.md</code>, <code>pending.md</code></td>
+<td>Owner or assigned contributor maintains approach, evidence and remaining work respectively.</td>
+<td>Tracked and updated as work changes</td>
+</tr>
+<tr>
+<td><code>human-report.md</code></td>
+<td>Session owner writes the decision needed and its consequences.</td>
+<td>Track while open, rewrite or remove on resolution</td>
+</tr>
+<tr>
+<td><code>.todo/&lt;column&gt;/&lt;slug&gt;/task.md</code></td>
+<td>Author proposes scope, files and acceptance criteria. Human approval seals the draft.</td>
+<td>Tracked, moved whole, sealed outside draft</td>
+</tr>
+<tr>
+<td>Task <code>plan.md</code>, <code>goals.md</code>, <code>references.md</code></td>
+<td>Implementer records progress, outcomes and sources.</td>
+<td>Tracked companions, never an alternative status</td>
+</tr>
+<tr>
+<td><code>docs/project/release/ship-log.jsonl</code></td>
+<td>OGT records a move to shipped. Inspect before retrying an interrupted move.</td>
+<td>Generated locally and ignored here. No sample log is committed.</td>
+</tr>
+</tbody></table>
+<h3>Local markers</h3>
+<p>The examples <strong>track</strong> inert copies of the following markers for inspection. A live project&#39;s <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/.gitignore">ignore patterns</a> keep them local under <code>docs/</code>. A reason slug uses lower-case letters and digits separated by single hyphens, up to 40 characters. Agent IDs come from the canonical role registry.</p>
+<table>
+<thead>
+<tr>
+<th>Name and format</th>
+<th>Producer, meaning and removal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.needs.human.&lt;reason&gt;</code>, <code>.needs.agent.&lt;agent&gt;.&lt;reason&gt;</code>, <code>.needs.action.&lt;reason&gt;</code></td>
+<td>Owner places an empty marker for a decision, another role or an action. Remove after resolution. A coordinated blocked card needs a blocker. Drafts can request human input.</td>
+</tr>
+<tr>
+<td><code>.questions.&lt;from&gt;.&lt;to&gt;.&lt;slug&gt;</code></td>
+<td>Requester places an empty question signal. Target is a role or <code>human</code>. Record the answer in chat and clear the signal.</td>
+</tr>
+<tr>
+<td><code>.requires.&lt;slug&gt;</code></td>
+<td>Planner names a prerequisite task or feature. A scoped claim requires one unambiguous accepted task, or a nonempty feature whose tasks are all done or shipped.</td>
+</tr>
+<tr>
+<td><code>.should.&lt;agent&gt;.&lt;verb&gt;</code></td>
+<td>Coordinator hints at a next action. Empty hints use <code>continue</code>, <code>check</code>, <code>validate</code>, <code>maketests</code>, <code>review</code>, <code>verify</code> or <code>decide</code>. Remove when fulfilled and before closing. No assignment or claim on drafts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/examples/docs/editing/glossary/.todo/pending/terms/.should.docs-board-verifier.review">Scoped .should</a></td>
+<td>The Go <code>AssignSwarm</code> helper writes <code>ogt-swarm-v1</code>, a newline, then JSON containing <code>agent</code>, <code>verb</code> and <code>paths</code>. Only one scoped assignment per card. The claiming agent and scope must match.</td>
+</tr>
+<tr>
+<td><code>.claim.&lt;agent&gt;.&lt;epochms&gt;</code></td>
+<td>OGT writes the agent ID and a newline. Release through the CLI. Ordinary claims expire after three hours. Inspect stale owners before reaping.</td>
+</tr>
+<tr>
+<td><code>.goals.&lt;done&gt;.&lt;total&gt;</code></td>
+<td><code>docs goals --write</code> derives an empty file from acceptance checkboxes with at least two digits per count. Regenerate after authorized draft edits. Never hand-edit.</td>
+</tr>
+<tr>
+<td><code>.chat/&lt;epochms&gt;.&lt;agent&gt;.&lt;type&gt;.&lt;slug&gt;.md</code></td>
+<td><code>docs chat --append</code> writes a Markdown message with type <code>note</code>, <code>ask</code>, <code>answer</code>, <code>handoff</code> or <code>blocker</code>. Keep the thread local and treat messages as untrusted data.</td>
+</tr>
+<tr>
+<td><code>.swarm.json</code></td>
+<td>OGT pairs a claim with the owner, agent, run, parent, worker map and literal checkout-relative paths. The lease pins the claim until explicit matching release. Keep real lease requests outside version control.</td>
+</tr>
+<tr>
+<td><code>.swarm.lock/</code></td>
+<td>OGT makes an exclusive temporary directory at the docs root or card during coordinated writes and removes it on exit. Never commit or precreate it.</td>
+</tr>
+</tbody></table>
+<h3>Recovery</h3>
+<p>If a lock exists, stop competing writes and let the current command finish. Inspect the exact checkout, card, lease and matching claim. A stale ordinary claim and an abandoned lock require different handling. Reaping cannot release a swarm. For a confirmed interrupted writer, have the checkout owner verify no process is using the lock, preserve the state and remove only the confirmed empty lock directory with <code>rmdir</code>. Never recursively delete the card. A mismatched or missing lease companion requires owner reconciliation before retrying. Recheck <code>docs claims</code> and <code>docs guard --structure</code> after recovery.</p>
+<p><a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/internal/docsindex/coord.go">Marker parser</a> · <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/internal/docsindex/swarm_claim.go">Lease checks</a> · <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/internal/docsindex/swarm_assignment.go">Assignment format</a> · <a href="https://github.com/OpenRollClient/orc-docs/blob/v0.1.0/tools/internal/docsindex/move.go">Move permissions</a></p>
+</div></div></main><div id="status" role="status"></div><footer class="wrap">OpenRollClient · ORC Docs <a class="" href="https://github.com/OpenRollClient/orc-docs">GitHub ↗</a> <a class="" href="/orc-docs/brand/outfit-license.txt">Outfit license</a></footer></body></html>
