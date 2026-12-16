@@ -34,13 +34,16 @@ input{min-width:0;flex:1;font:inherit;line-height:1.3;padding:10px 0;border:0;ba
 input:focus-visible{outline:none}
 input::placeholder{color:var(--muted)}
 kbd{color:var(--muted);font:14px monospace;border:1px solid var(--stroke);border-radius:4px;padding:0 7px}
-.mast{
- background:linear-gradient(90deg,#0c091c11 25%,#0c091c22 44%,#0c091cb5 65%,#0c091c8c),
- linear-gradient(0deg,#0c091c77,transparent 25%),
- url(brand/campsite.jpg) 50% 84%/cover no-repeat,#201d37;
+.mast{position:relative;overflow:hidden;background:#201d37;
  border-bottom:1px solid #a5835c;box-shadow:0 3px #100f19,0 4px #564638,inset 0 1px #100b1a;
 }
-.mast .wrap{height:clamp(245px,22vw,365px);display:flex;align-items:center;justify-content:flex-end}
+#camp,.mast::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 84%;pointer-events:none}
+#motion{position:absolute;right:12px;bottom:10px;z-index:2;font:600 13px system-ui;color:#ffe7ba;border:1px solid #b09663;background:#110f1eee;padding:8px 12px;cursor:pointer}
+#motion:hover{background:#392d38}
+.mast::after{content:"";background:linear-gradient(90deg,#0c091c11 25%,#0c091c22 44%,#0c091cb5 65%,#0c091c8c),
+ linear-gradient(0deg,#0c091c77,transparent 25%);
+}
+.mast .wrap{position:relative;z-index:1;height:clamp(245px,22vw,365px);display:flex;align-items:center;justify-content:flex-end}
 .mast .wrap>div{width:42%;text-shadow:0 3px 8px #090615}
 h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.14}
@@ -157,7 +160,7 @@ footer a:first-child{margin-right:auto;color:var(--muted)}
  nav img{width:42px;height:42px}
  .edition,aside>.primary{display:none}
  .mast .wrap>div{width:47%}
- .mast{background-position:center,center,center 84%}
+
 }
 @media(max-width:760px){
  .bar{gap:10px;flex-wrap:wrap;padding:10px 0 12px}
@@ -179,7 +182,8 @@ footer a:first-child{margin-right:auto;color:var(--muted)}
  .prose pre{padding:12px}
 }
 @media(max-width:540px){
- .mast{background-position:center,center,35% 85%;background-size:cover,cover,auto 320px}
+ #camp{height:320px;top:85%;transform:translateY(-85%);object-position:35% 85%}
+ #motion{right:6px;bottom:6px;font-size:12px;padding:6px 8px}
  .mast .wrap{height:208px;align-items:flex-start;justify-content:center}
  .mast .wrap>div{width:100%;text-align:center;padding-top:9px}
  .mast p{display:none}.mast h1{font-size:46px}

@@ -69,3 +69,30 @@ for(const table of document.querySelectorAll('table')){
  table.before(box)
  box.append(table)
 }
+
+const camp=byId('camp')
+if(camp){
+ const button=byId('motion')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let enabled=!reduced.matches
+ function label(){
+  button.textContent=camp.paused?'Play animation':'Pause animation'
+ }
+ function sync(){
+  if(!enabled||document.hidden||!results.hidden){
+   camp.pause()
+   return
+  }
+  if(!camp.src) camp.src=camp.dataset.src
+  camp.play().catch(label)
+ }
+ button.hidden=false
+ button.addEventListener('click',()=>{enabled=camp.paused;sync()})
+ camp.addEventListener('play',label)
+ camp.addEventListener('pause',label)
+ camp.addEventListener('error',()=>{button.hidden=true;camp.style.background='center / cover url("'+camp.poster+'")'})
+ reduced.addEventListener('change',()=>{enabled=!reduced.matches;sync()})
+ document.addEventListener('visibilitychange',sync)
+ new MutationObserver(sync).observe(results,{attributes:true,attributeFilter:['hidden']})
+ sync()
+}
