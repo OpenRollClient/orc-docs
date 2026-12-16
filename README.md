@@ -6,9 +6,11 @@ OpenRollClient’s documentation workflow uses folders as task states. A reviewe
 
 ## Try a board
 
-![Lantern Library reader release with 14 tasks across Pending, In progress, Done in review and Done](examples/reader-board.svg)
+![OpenRollClient sample campaign journal. Card 51 moves from Pending to In progress as its preview folder moves between the same two columns in the folder tree.](examples/campaign-board.png)
 
-Each column represents a folder under `.todo/`. The illustration shows a fictional release. The [four runnable examples](examples/README.md) use seven cards so you can follow each move in Git.
+**The folders are the Kanban board.** In this fictional [OpenRollClient](https://openrollclient.com/) project, moving `.todo/pending/preview/` to `.todo/in-progress/preview/` moves card **#51** along with its `task.md` and supporting files.
+
+The [four runnable examples](examples/README.md) use seven cards so you can follow each move in Git.
 
 From the checkout root with Go 1.27.3, run the following in a POSIX shell.
 
