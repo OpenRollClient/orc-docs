@@ -2,7 +2,7 @@
 
 [Published catalog](https://openrollclient.github.io/orc-docs/) · [OGT release](https://github.com/OpenRollClient/orc-docs/releases/tag/v0.1.0)
 
-The site is static. Its inputs are the reviewed skills, agent definitions, example walkthrough, build guide and OGT help output in this repository. The header uses the OpenRollClient website icon and Outfit typeface. The [Outfit license](brand/outfit-license.txt) applies to the font. The layered illustration is original SVG.
+The site is static. Its inputs are the reviewed skills, agent definitions, example walkthrough, build guide and OGT help output in this repository. The website icon appears in the header. Painted icons and the campsite backdrop load directly from the [published ORC CDN](https://cdn.openrollclient.com/manifest.json). Typography uses local system fonts.
 
 ## Reproduce the catalog
 
@@ -27,7 +27,7 @@ npm.cmd run build
 Pop-Location
 ```
 
-The build requires a fresh `.tmp/pages` output directory. Review the generated files before publishing them to the root of the separate `gh-pages` branch. Keep `.nojekyll` and the font notice. Never include the local tool, sample install directories, package cache or generation logs. The live site expects the `/orc-docs/` base path. GitHub Pages is configured to serve this branch directly.
+The build requires a fresh `.tmp/pages` output directory. Review the generated files before publishing them to the root of the separate `gh-pages` branch. Keep the .nojekyll marker. Never include the local tool, sample install directories, package cache or generation logs. The live site expects the `/orc-docs/` base path. GitHub Pages is configured to serve this branch directly.
 
 ## Release builds
 
