@@ -8,16 +8,16 @@
 - The three search and JSON skills, ast-grep reference and human report template are exact. The feature and task templates omit game-specific asset instructions.
 - The docs skill excerpts workflow and board instructions, replacing private commands. The CLI skill adds runnable discovery commands. The code rules skill targets the public subset. Core and front skills extract comments, tests, motion and visibility guidance. The backend checklist adapts the migration, service and testing recipe without private exemplars.
 - The three agent profiles retain role and review guidance from their canonical AGENT.md files. Private task references, other roles, orchestration and operational sections stay outside this distribution.
-- The consumer is the standalone OGT command and the catalog built from its help. The game uses its own Go checkout. There is no npm dependency. The board artwork is README-only and postdates the release. Examples are fictional. Game implementations, feature definitions, private checks, live state, deployment configuration and unrelated commands are excluded.
+- The consumer is the standalone OGT command and the catalog built from its help. The game uses its own Go checkout. The board artwork is README-only and postdates the release. The shell rule omits two interpreter examples from the original release. Its revised text is pinned separately. The archive check still requires the exact tagged rule. Examples are fictional. Game implementations, feature definitions, private checks, live state, deployment configuration and unrelated commands are excluded.
 
 ## Reproduce
 
-Use a clean Linux checkout with all tags, LF line endings, Go 1.27.3, Node 24, Git, tar, unzip and authenticated GitHub CLI. No npm install is needed. Windows users can run the suite on a Linux filesystem under WSL because upstream tests assume Unix paths and symlink creation.
+Use a clean Linux checkout with all tags, LF line endings, Go 1.27.3, Bun 1.4.5, Git, tar, unzip and authenticated GitHub CLI. The verification script needs no package installation. Windows users can run the suite on a Linux filesystem under WSL because upstream tests assume Unix paths and symlink creation.
 
 ```sh
-node verify.mjs
-node verify.mjs --release
-ORC_SOURCE=/path/to/authorized/checkout node verify.mjs --release
+bun run verify.mjs
+bun run verify.mjs --release
+ORC_SOURCE=/path/to/authorized/checkout bun run verify.mjs --release
 ```
 
 Public CI runs the second command. Maintainers must run the third before release. The private comparison reads only mapped files and reports the first mismatch. Public CI cannot detect changes confined to the private checkout. Review any new source files separately.
