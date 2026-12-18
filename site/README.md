@@ -6,12 +6,12 @@ The site is static. Its inputs are the reviewed skills, agent definitions, examp
 
 ## Reproduce the catalog
 
-Start with a clean checkout and Go 1.27.3, Node 24 and npm. The generator runs the local OGT executable for command usage and flags. Review changes to the executable and Markdown before building. Use the release tag referenced in `build.mjs` when comparing published content.
+Start with a clean checkout and Go 1.27.3 and Bun 1.4.5. The generator runs the local OGT executable for command usage and flags. Review changes to the executable and Markdown before building. Use the release tag referenced in `build.mjs` when comparing published content.
 
 ```sh
 mkdir -p .tmp
 (cd tools && go build -trimpath -o ../.tmp/ogt ./cmd)
-(cd site && npm ci --ignore-scripts && npm run build)
+(cd site && bun install --frozen-lockfile --ignore-scripts && bun run build)
 ```
 
 Windows PowerShell from the checkout root
@@ -22,8 +22,8 @@ Push-Location tools
 go build -trimpath -o ../.tmp/ogt.exe ./cmd
 Pop-Location
 Push-Location site
-npm.cmd ci --ignore-scripts
-npm.cmd run build
+bun install --frozen-lockfile --ignore-scripts
+bun run build
 Pop-Location
 ```
 

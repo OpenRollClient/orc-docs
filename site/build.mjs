@@ -1,6 +1,5 @@
-import fs from 'node:fs'
-import path from 'node:path'
-import {execFileSync} from 'node:child_process'
+import fs from 'fs'
+import path from 'path'
 import {marked} from 'marked'
 import {parse} from 'yaml'
 
@@ -8,9 +7,9 @@ const base='/orc-docs/', repo='https://github.com/OpenRollClient/orc-docs', vers
 const source=repo+'/blob/'+version+'/', releases=repo+'/releases/', assets=releases+'download/'+version+'/'
 const read=p=>fs.readFileSync('../'+p,'utf8').replaceAll('\r','')
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const out=process.env.PREVIEW==='1'?'../.tmp/preview/orc-docs':'../.tmp/pages'
+const out=path.resolve(process.env.PREVIEW==='1'?'../.tmp/preview/orc-docs':'../.tmp/pages')
 if(process.env.PREVIEW!=='1'&&fs.existsSync(out))throw Error('Build into a fresh .tmp/pages directory')
-fs.mkdirSync(out,{recursive:true})
+if(!fs.existsSync(out))fs.mkdirSync(out,{recursive:true})
 for(const f of ['brand','style.css','app.js'])fs.cpSync(f,out+'/'+f,{recursive:true})
 fs.writeFileSync(out+'/.nojekyll','')
 const markdown=(md,file)=>marked.parse(md).replace(/href="(?!https?:|#)([^"]+)"/g,(_,p)=>{
@@ -64,19 +63,23 @@ for(const kind of ['Skills','Agents']){
   if(meta.name!==id)throw Error(file)
   const route=kind.toLowerCase()+'/'+id+'/'
   const [icon,short]=(skill?skills:agents)[id]
-  const install=skill?copy(id,'npx skills add OpenRollClient/orc-docs --skill '+id):''
+  const install=skill?copy(id,'bunx --bun skills add OpenRollClient/orc-docs --skill '+id):''
   cards.push(`<article class="entry"><a href="${base+route}">${art(icon,88)}<div><h3>${id}</h3><p>${escape(short)}</p></div></a>${install}</article>`)
   page(route,id,kind,`<section class="detail">${art(icon,128)}${link(base+kind.toLowerCase()+'/','All '+kind.toLowerCase(),'back')}${intro(kind.slice(0,-1),id,escape(desc))}${install||'<p>Read-only role · '+meta.steps+' steps · '+meta.tools.join(', ')+'</p>'}<p>${link(source+file,'View '+path.basename(file)+' on GitHub')}</p><div class="prose">${markdown(body.replace(/^\s*# [^\n]+/,'').replace(/^# /gm,'## '),file)}</div></section>`,desc+' '+body)
  }
  groups[kind]=`<div class="ledger">${cards.join('')}</div>`
- page(kind.toLowerCase()+'/',kind,kind,intro('Catalog',kind,skill?'Copy a command into your project terminal. Choose a target in the installer and review the files it adds.':'Explore the review roles. Read each definition before generating local agent files.')+groups[kind]+(skill?'<h2>List every skill</h2>'+copy('discovery','npx skills add OpenRollClient/orc-docs --list'):'<p>'+link(base+'ogt/#build','How to preview generated agent files')+'</p>'))
+ page(kind.toLowerCase()+'/',kind,kind,intro('Catalog',kind,skill?'Copy a command into your project terminal. Choose a target in the installer and review the files it adds.':'Explore the review roles. Read each definition before generating local agent files.')+groups[kind]+(skill?'<h2>List every skill</h2>'+copy('discovery','bunx --bun skills add OpenRollClient/orc-docs --list'):'<p>'+link(base+'ogt/#build','How to preview generated agent files')+'</p>'))
 }
 const section=(kind,extra)=>`<div class="heading"><h2>${kind}</h2><i></i>${extra}</div>`+groups[kind]
 page('','ORC Docs','Home',
  section('Skills',link(base+'skills/','Installation guide'))+
  section('Agents',link(base+'agents/','Review roles')))
 const exe=process.platform==='win32'?'../.tmp/ogt.exe':'../.tmp/ogt'
-const help=(...args)=>execFileSync(exe,[...args,'--help'],{encoding:'utf8'}).replaceAll('\r','')
+const help=(...args)=>{
+ const result=Bun.spawnSync([exe,...args,'--help'])
+ if(!result.success)throw Error(result.stderr.toString())
+ return result.stdout.toString().replaceAll('\r','')
+}
 let commands=''
 for(const group of ['docs','agents','skills']){
  const names=[...help(group).split('Available Commands:')[1].split('Flags:')[0].matchAll(/^  ([\w-]+)\s+(.+)$/gm)]
@@ -103,7 +106,7 @@ const downloads=[['windows-amd64.zip','Windows','x64','ZIP'],['linux-amd64.tar.g
 page('downloads/','Download OGT','Downloads',intro('OpenGameTools  /  '+version,'Download OGT','Choose your platform. Each archive contains the CLI, four practice boards, review roles and a quick start.')+'<div class="grid">'+downloads.map(([file,os,arch,fmt])=>`<article class="card"><h2>${os}</h2><p>${arch} · ${fmt}<br>${os==='macOS'?'Cross-compiled only · Unsigned':'Tested on '+os+(os==='Linux'?' under WSL':'')}</p>${link(assets+'ogt-'+version+'-'+file,'Download for '+os,'primary')}</article>`).join('')+'</div><section class="prose"><h2>Verify the archive</h2><p>'+link(assets+'SHA256SUMS.txt','SHA-256 checksums')+' · '+link(releases+'tag/'+version,'Release notes')+' · '+link(repo+'/tree/'+version+'/tools','Go source')+'</p><p>Compare the checksum for your file before extracting. Use <code>Get-FileHash</code> in PowerShell, <code>sha256sum</code> on Linux or <code>shasum -a 256</code> on macOS. The macOS binary has not been run or notarized.</p><h2>Try the sample workspace</h2><p>Open a terminal in the extracted folder. On Windows, use <code>./ogt.exe</code> in place of <code>./ogt</code>.</p>'+copy('version','./ogt --version')+copy('sample board','./ogt docs todo --root examples --recursive --all')+'<p>'+link(base+'ogt/#build','Build from source')+'</p></section>','Windows Linux macOS Apple Silicon checksums SHA256')
 for(const {url,title,html} of pages){
  const dir=out+'/'+url
- fs.mkdirSync(dir,{recursive:true})
+ if(!fs.existsSync(dir))fs.mkdirSync(dir,{recursive:true})
  const nav=[
   ['skills','Skills','skills_tree'],['agents','Agents','npcs'],
   ['ogt','OGT commands','abilities'],['examples','Examples','scenarios'],

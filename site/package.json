@@ -1,1 +1,1 @@
-{"name":"orc-docs-pages","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"marked":"17.0.6","yaml":"2.9.1"}}
+{"name":"orc-docs-pages","private":true,"type":"module","scripts":{"build":"bun run build.mjs"},"dependencies":{"marked":"17.0.6","yaml":"2.9.1"}}

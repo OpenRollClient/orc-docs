@@ -25,12 +25,12 @@ Open [the draft](examples/docs/reading/bookmarks/.todo/draft/save-page/task.md) 
 
 ## Install a skill
 
-Use Node.js with npm and Git. Run from the project receiving the skill. List the collection first, then choose a project-local install. Leave off `-g`. Review the installer prompts and your project diff before using a skill.
+Use Bun and Git. Run from the project receiving the skill. List the collection first, then choose a project-local install. Leave off `-g`. Review the installer prompts and your project diff before using a skill.
 
 ```sh
-npx skills add OpenRollClient/orc-docs --list
-npx skills add OpenRollClient/orc-docs --skill orc-docs -a codex
-npx skills add OpenRollClient/orc-docs --skill ogt-cli -a claude-code
+bunx --bun skills add OpenRollClient/orc-docs --list
+bunx --bun skills add OpenRollClient/orc-docs --skill orc-docs -a codex
+bunx --bun skills add OpenRollClient/orc-docs --skill ogt-cli -a claude-code
 ```
 
 Substitute any name below after `--skill`. A skill supplies instructions and its adjacent references. Install command dependencies separately. Projects using ORC-specific conventions should also bring over the relevant [shared rules](docs/rules/code/README.md).
