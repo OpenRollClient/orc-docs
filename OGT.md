@@ -1,6 +1,6 @@
 # Building and using OpenGameTools
 
-[Overview](README.md) · [Board exercises](examples/README.md) · [Command sources](tools/commands)
+[Overview](README.md) · [Source map and release checks](PROVENANCE.md) · [Board exercises](examples/README.md) · [Command sources](tools/commands)
 
 ## Build from a checkout
 

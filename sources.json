@@ -1,0 +1,372 @@
+{
+  "docs/agents/docs-board-verifier/AGENT.md": {
+    "source": "docs/agents/docs-board-verifier/AGENT.md",
+    "canonical": "aeec64eb5ab5d90bdb8de5bfe52e4dac5e8cca42a3581bc2a43d7d99e6a8c134",
+    "published": "e4fd27a542501174bfda6afd522bb78ebef459c4764808dd7f0af8117b3be2b5"
+  },
+  "docs/agents/orc-test-auditor/AGENT.md": {
+    "source": "docs/agents/orc-test-auditor/AGENT.md",
+    "canonical": "f88d3835b9b481dcd2e46542e5a5e16e138adcd6e6bb5992f8e88a176f69405a",
+    "published": "20804e27c906c8e30a4fec4d7e36b338722f1178a4d0152d8a847182fe36dbe1"
+  },
+  "docs/agents/rules-compliance-reviewer/AGENT.md": {
+    "source": "docs/agents/rules-compliance-reviewer/AGENT.md",
+    "canonical": "7219209c58edad51d38dbce430340b68da0a64dd4f907387e1c2b9f59a06332a",
+    "published": "2bb125487f968527af639141b38cd61d6ea903c16ab6f089d4ce67110a088cc0"
+  },
+  "skills/ast-grep-outline/SKILL.md": {
+    "source": "docs/skills/ast-grep-outline/SKILL.md",
+    "canonical": "e403fca295ad403bad60bbde1ffa320095cba60f99d09bda5c83a224da8b6613",
+    "published": "e403fca295ad403bad60bbde1ffa320095cba60f99d09bda5c83a224da8b6613"
+  },
+  "skills/ast-grep/SKILL.md": {
+    "source": "docs/skills/ast-grep/SKILL.md",
+    "canonical": "01f0826b833c26b8209a5bd326e1b2f5a8312f5772e064b67e1b6d1b7754901f",
+    "published": "01f0826b833c26b8209a5bd326e1b2f5a8312f5772e064b67e1b6d1b7754901f"
+  },
+  "skills/ast-grep/references/rule_reference.md": {
+    "source": "docs/skills/ast-grep/references/rule_reference.md",
+    "canonical": "62c1e2c22b87258ab192b655e4020cf746ce43e665ce5532b0fe0d32b12ad02d",
+    "published": "62c1e2c22b87258ab192b655e4020cf746ce43e665ce5532b0fe0d32b12ad02d"
+  },
+  "skills/jq/SKILL.md": {
+    "source": "docs/skills/jq/SKILL.md",
+    "canonical": "042dc0bf5ab9b23df0b54b00ab36b5fa306cc3d2f1c843255d7c29aae13c58e1",
+    "published": "042dc0bf5ab9b23df0b54b00ab36b5fa306cc3d2f1c843255d7c29aae13c58e1"
+  },
+  "skills/ogt-cli/SKILL.md": {
+    "source": "docs/skills/ogt-cli/SKILL.md",
+    "canonical": "415b2fc378c4fbdeeb7b9dc5869d580cd6dbb7b6196479559bef4cca48d32a20",
+    "published": "b68cd6baa4c046753a8425ca59d7114a3eeee8516b83152965ab631eaa5b7a39"
+  },
+  "skills/orc-back-dev/SKILL.md": {
+    "source": ".claude/skills/orc-back-dev/SKILL.md",
+    "canonical": "4fa918eb4cf2fc91f65d10d8f2e04929f1435493ba1e690e2147df1d583ff87d",
+    "published": "d1fcf61ee19c767aa125b2e92f95dfcfa829e793dc220054cfb90311a0539fe2"
+  },
+  "skills/orc-code-rules/SKILL.md": {
+    "source": "docs/skills/orc-code-rules/SKILL.md",
+    "canonical": "709c554000547647c61cde904c7fffda0c2d5fe2f1e22a860ca087a0f6dfbf3d",
+    "published": "05a52cd3dd1852a2eefbab0e8c1a8ff3479b274558dbc994444bdbad891cb27b"
+  },
+  "skills/orc-core-dev/SKILL.md": {
+    "source": ".claude/skills/orc-core-dev/SKILL.md",
+    "canonical": "e74090535f979b05f1b598ce541949a469e69373a96b7600b39d2c0b09608301",
+    "published": "942da4e30f0e54b69543741d06963df87d350e0096947ba67e37131192c91284"
+  },
+  "skills/orc-docs/SKILL.md": {
+    "source": "docs/skills/orc-docs/SKILL.md",
+    "canonical": "cfc6c229940bf97e14ec5fdf2073cf10384bd7119568c2be35452cef67f4f5a1",
+    "published": "1a0f8e540875a4c36d6b86340054043d68d370cf255fcc6487da9b4dcd4d8aa9"
+  },
+  "skills/orc-docs/templates/feature-template.md": {
+    "source": "docs/skills/orc-docs/templates/feature-template.md",
+    "canonical": "4d268726d4e67042eb6e98784d4b1987fdee050d22bf6862202a777458c00cf6",
+    "published": "de0c29108d685a3441cf785fb6fc8d3583fd6ba994b3712020a00d7a35703fd1"
+  },
+  "skills/orc-docs/templates/human-report-template.md": {
+    "source": "docs/skills/orc-docs/templates/human-report-template.md",
+    "canonical": "ffe8b31a0de84f6c63c530c980a285c01db504e305fd68147d0cdf4eec97db72",
+    "published": "ffe8b31a0de84f6c63c530c980a285c01db504e305fd68147d0cdf4eec97db72"
+  },
+  "skills/orc-docs/templates/task-template.md": {
+    "source": "docs/skills/orc-docs/templates/task-template.md",
+    "canonical": "cb48b4809ca0510126a8a96ad6d24af22f33486109586a0a2b5a0df0d3e1c3e4",
+    "published": "93663ffc558c520b5e08f2f87298c0feb87b4fd83f5b837f9ca8ed3a44bfdee3"
+  },
+  "skills/orc-front-dev/SKILL.md": {
+    "source": ".claude/skills/orc-front-dev/SKILL.md",
+    "canonical": "5153c4e256629b0635eaffb758fac7f4cbb7e1f5ab10bfd7964164f5e4d87cab",
+    "published": "40da108e40e6244d23a5fe00587f1f7fe0cef878a116d95a1f0306185502a617"
+  },
+  "tools/cmd/main.go": {
+    "source": "tools/cmd/main.go",
+    "canonical": "03c82952f53cc2fe9a416003db70e9da6056a40c631f7df882d84bdc65117d17",
+    "published": "664cf8516f98a8e214a1b1a0ed9791ac3538cf46a773b10ff59549952afe6e87"
+  },
+  "tools/commands/agents/command.go": {
+    "source": "tools/commands/agents/command.go",
+    "canonical": "dfa3e52ac34eb967cca54050c1fead1f5e05dabe12e6eb1e3573461c686e37dc",
+    "published": "dfa3e52ac34eb967cca54050c1fead1f5e05dabe12e6eb1e3573461c686e37dc"
+  },
+  "tools/commands/command.go": {
+    "source": "tools/commands/command.go",
+    "canonical": "3da376e76a1bf8fbab98030976ba01de1853477bf156685ba0a5019ad681d3ad",
+    "published": "3da376e76a1bf8fbab98030976ba01de1853477bf156685ba0a5019ad681d3ad"
+  },
+  "tools/commands/docs/command.go": {
+    "source": "tools/commands/docs/command.go",
+    "canonical": "03d19ba96089ef7f9292e09a0f09f6bc014b90e9c7d05fbd08d0dbec669a4e19",
+    "published": "f740561ba6a161be1bdac34e99ef4dc3f142551de8ad360009d785acd02d7814"
+  },
+  "tools/commands/docs/command_test.go": {
+    "source": "tools/commands/docs/command_test.go",
+    "canonical": "cf41e9b8e2ab027308291da4c1dd1fa4bcc0a4f3861834b5ef7402fcae63ee22",
+    "published": "cf41e9b8e2ab027308291da4c1dd1fa4bcc0a4f3861834b5ef7402fcae63ee22"
+  },
+  "tools/commands/docs/references.go": {
+    "source": "tools/commands/docs/references.go",
+    "canonical": "a4f4d3fa08acea51df6dc40889b24e0bfbcba8c070397587e77d7bf8c33c759b",
+    "published": "a4f4d3fa08acea51df6dc40889b24e0bfbcba8c070397587e77d7bf8c33c759b"
+  },
+  "tools/commands/docs/references_test.go": {
+    "source": "tools/commands/docs/references_test.go",
+    "canonical": "633ff637f1c734b614b43323f470d1007d0b0311d33c8fe99770ea0483354363",
+    "published": "633ff637f1c734b614b43323f470d1007d0b0311d33c8fe99770ea0483354363"
+  },
+  "tools/commands/docs/swarm.go": {
+    "source": "tools/commands/docs/swarm.go",
+    "canonical": "9087347677ac4884d22b74383d15c32173e101e9be3f9f5cc11295dac4e3e0fd",
+    "published": "9087347677ac4884d22b74383d15c32173e101e9be3f9f5cc11295dac4e3e0fd"
+  },
+  "tools/commands/docs/swarm_test.go": {
+    "source": "tools/commands/docs/swarm_test.go",
+    "canonical": "7669b87eeb005aaedf0a0fc3f351c235960c8edc1b6adae260b28bf993526402",
+    "published": "7669b87eeb005aaedf0a0fc3f351c235960c8edc1b6adae260b28bf993526402"
+  },
+  "tools/commands/skills/command.go": {
+    "source": "tools/commands/skills/command.go",
+    "canonical": "31632e7e4fdcbef8c05a34c894c99c61311748424bbc668491636523692a7c20",
+    "published": "31632e7e4fdcbef8c05a34c894c99c61311748424bbc668491636523692a7c20"
+  },
+  "tools/go.mod": {
+    "source": "tools/go.mod",
+    "canonical": "b016e08bca19191d446eccbee598e490c687c51541fd79b9ad866c2d23c626f2",
+    "published": "8c662b994447f43fa2b8b6112761f5bc5c926d9d985eae7617fac90a5822ce21"
+  },
+  "tools/go.sum": {
+    "source": "tools/go.sum",
+    "canonical": "fc8a558e5a1a5f75f3f4bd1b71a6bf67183cf1d40b49307bca176935efab4d8e",
+    "published": "7fd6d31f60f0555f8f3021d6d695b27719684abb7c867f231bd8bc78b0acee3b"
+  },
+  "tools/internal/agents/agents.go": {
+    "source": "tools/internal/agents/agents.go",
+    "canonical": "506b225ee5a516e66b08119cd661d9b323af1abc213b8797ea3aad6011a3c4f7",
+    "published": "506b225ee5a516e66b08119cd661d9b323af1abc213b8797ea3aad6011a3c4f7"
+  },
+  "tools/internal/agents/agents_test.go": {
+    "source": "tools/internal/agents/agents_test.go",
+    "canonical": "2bb520249185d934e6e2e4c4df1b0841a04e9f6c9ce1eb2031442d38eacac3bf",
+    "published": "2bb520249185d934e6e2e4c4df1b0841a04e9f6c9ce1eb2031442d38eacac3bf"
+  },
+  "tools/internal/agents/check.go": {
+    "source": "tools/internal/agents/check.go",
+    "canonical": "77697d93a466b22aedf592bac34952466cec3f8c683602f24754e29dcb9a5887",
+    "published": "77697d93a466b22aedf592bac34952466cec3f8c683602f24754e29dcb9a5887"
+  },
+  "tools/internal/agents/docs_address_test.go": {
+    "source": "tools/internal/agents/docs_address_test.go",
+    "canonical": "7683fd3ecdf3e87ef96e7e6bde4c588f5c4c6aefb40d01eda325e776763a91b5",
+    "published": "7683fd3ecdf3e87ef96e7e6bde4c588f5c4c6aefb40d01eda325e776763a91b5"
+  },
+  "tools/internal/agents/render.go": {
+    "source": "tools/internal/agents/render.go",
+    "canonical": "ad9e4fc40ff1068e606db5f90df272683b16e9d696f7a868c4a1b8ef3dc44856",
+    "published": "ad9e4fc40ff1068e606db5f90df272683b16e9d696f7a868c4a1b8ef3dc44856"
+  },
+  "tools/internal/docsindex/addresses.go": {
+    "source": "tools/internal/docsindex/addresses.go",
+    "canonical": "23adba2ed0cf3635ff0c325aa3a43a9600860e0c422feccde7aae40482b6135e",
+    "published": "23adba2ed0cf3635ff0c325aa3a43a9600860e0c422feccde7aae40482b6135e"
+  },
+  "tools/internal/docsindex/addresses_test.go": {
+    "source": "tools/internal/docsindex/addresses_test.go",
+    "canonical": "ef7efa0492835daccc85d79c897c4d22c981f749dc39080cc374658f916221dd",
+    "published": "ef7efa0492835daccc85d79c897c4d22c981f749dc39080cc374658f916221dd"
+  },
+  "tools/internal/docsindex/board.go": {
+    "source": "tools/internal/docsindex/board.go",
+    "canonical": "4731ef028898f775dd34c33fd52f6902e6fa68b358fccbad64cca00158595636",
+    "published": "4731ef028898f775dd34c33fd52f6902e6fa68b358fccbad64cca00158595636"
+  },
+  "tools/internal/docsindex/board_test.go": {
+    "source": "tools/internal/docsindex/board_test.go",
+    "canonical": "372af98d54a8f431b4b92197ac23dd6e7f7635ee9d033ad3baadfe3fc01a4221",
+    "published": "372af98d54a8f431b4b92197ac23dd6e7f7635ee9d033ad3baadfe3fc01a4221"
+  },
+  "tools/internal/docsindex/coord.go": {
+    "source": "tools/internal/docsindex/coord.go",
+    "canonical": "9edf9890c0df0fd962c00213abddd0372dcaaa43c2f0836ac144a8b0d86b9e78",
+    "published": "9edf9890c0df0fd962c00213abddd0372dcaaa43c2f0836ac144a8b0d86b9e78"
+  },
+  "tools/internal/docsindex/coord_test.go": {
+    "source": "tools/internal/docsindex/coord_test.go",
+    "canonical": "90a1c1d8eba0e761b1141a52b8127cbf458ec7c6c1e2c1aa8cfdf20fdb02fa43",
+    "published": "90a1c1d8eba0e761b1141a52b8127cbf458ec7c6c1e2c1aa8cfdf20fdb02fa43"
+  },
+  "tools/internal/docsindex/guard.go": {
+    "source": "tools/internal/docsindex/guard.go",
+    "canonical": "1e845eafe369119aa1695342135d09141412fd821e4f48990bc008ebbc997461",
+    "published": "1e845eafe369119aa1695342135d09141412fd821e4f48990bc008ebbc997461"
+  },
+  "tools/internal/docsindex/guard_test.go": {
+    "source": "tools/internal/docsindex/guard_test.go",
+    "canonical": "313b5d0c8f1aca8df19a02873f47c8f4d6018027d39a3afc735631521d630647",
+    "published": "313b5d0c8f1aca8df19a02873f47c8f4d6018027d39a3afc735631521d630647"
+  },
+  "tools/internal/docsindex/index.go": {
+    "source": "tools/internal/docsindex/index.go",
+    "canonical": "a90807136e55671ed40e799e933f9c3bec6a4b447d228c44e32c6ae25c9166f2",
+    "published": "a90807136e55671ed40e799e933f9c3bec6a4b447d228c44e32c6ae25c9166f2"
+  },
+  "tools/internal/docsindex/index_test.go": {
+    "source": "tools/internal/docsindex/index_test.go",
+    "canonical": "dcc9f332797574636fdbe48489c7f2fac86d634d724b253e7ef9e4c05a0bfc46",
+    "published": "dcc9f332797574636fdbe48489c7f2fac86d634d724b253e7ef9e4c05a0bfc46"
+  },
+  "tools/internal/docsindex/move.go": {
+    "source": "tools/internal/docsindex/move.go",
+    "canonical": "f45237022369bb645fcd4cceaaa9cabe7df1e31ebad3fcddfea1be32ee3ac408",
+    "published": "f45237022369bb645fcd4cceaaa9cabe7df1e31ebad3fcddfea1be32ee3ac408"
+  },
+  "tools/internal/docsindex/move_test.go": {
+    "source": "tools/internal/docsindex/move_test.go",
+    "canonical": "32ddfa7f7ec548e014b97b26f10110997cf69f34e7d6d3e2384e28bfd4e5baa6",
+    "published": "32ddfa7f7ec548e014b97b26f10110997cf69f34e7d6d3e2384e28bfd4e5baa6"
+  },
+  "tools/internal/docsindex/reference_allowlist_test.go": {
+    "source": "tools/internal/docsindex/reference_allowlist_test.go",
+    "canonical": "788d07a6326238ca55858b5981aafda4675d63dea795368d8418962227594555",
+    "published": "788d07a6326238ca55858b5981aafda4675d63dea795368d8418962227594555"
+  },
+  "tools/internal/docsindex/reference_lookup.go": {
+    "source": "tools/internal/docsindex/reference_lookup.go",
+    "canonical": "62cb8d5b17d965f5b95868643dc22207aab187f23e0fd0f3b87b3dd443cf9fad",
+    "published": "62cb8d5b17d965f5b95868643dc22207aab187f23e0fd0f3b87b3dd443cf9fad"
+  },
+  "tools/internal/docsindex/reference_lookup_test.go": {
+    "source": "tools/internal/docsindex/reference_lookup_test.go",
+    "canonical": "7296c933fbc061116379895f188f614d38a778863ee606756dbcce09bc9819df",
+    "published": "7296c933fbc061116379895f188f614d38a778863ee606756dbcce09bc9819df"
+  },
+  "tools/internal/docsindex/references.go": {
+    "source": "tools/internal/docsindex/references.go",
+    "canonical": "1bbc3a83cd8fa45979a67f37f9ef3df1c34fa382cfd5562748b32b24775ee925",
+    "published": "1bbc3a83cd8fa45979a67f37f9ef3df1c34fa382cfd5562748b32b24775ee925"
+  },
+  "tools/internal/docsindex/report.go": {
+    "source": "tools/internal/docsindex/report.go",
+    "canonical": "c52f928886cc0a30976c762f5a6b8bd3cff3c3e7c029b005687c56af8c91b1bd",
+    "published": "c52f928886cc0a30976c762f5a6b8bd3cff3c3e7c029b005687c56af8c91b1bd"
+  },
+  "tools/internal/docsindex/report_test.go": {
+    "source": "tools/internal/docsindex/report_test.go",
+    "canonical": "41a169badf484ce5d76091f44b19f0b1ccad3b30ed2171939e974243171958af",
+    "published": "41a169badf484ce5d76091f44b19f0b1ccad3b30ed2171939e974243171958af"
+  },
+  "tools/internal/docsindex/retired_references_test.go": {
+    "source": "tools/internal/docsindex/retired_references_test.go",
+    "canonical": "3920d08e0e7a58d42a459572eea6e577b502ffa0528fd1901f983217e3e25f2d",
+    "published": "3920d08e0e7a58d42a459572eea6e577b502ffa0528fd1901f983217e3e25f2d"
+  },
+  "tools/internal/docsindex/slug_layout_test.go": {
+    "source": "tools/internal/docsindex/slug_layout_test.go",
+    "canonical": "6e3cb98ce20571469da517c0908187901d5aed743e0d11088338224881594774",
+    "published": "6e3cb98ce20571469da517c0908187901d5aed743e0d11088338224881594774"
+  },
+  "tools/internal/docsindex/swarm_assignment.go": {
+    "source": "tools/internal/docsindex/swarm_assignment.go",
+    "canonical": "215bc22be47110e1f4c9af3cd9d0958cf91794246d2914a099105a775d19033c",
+    "published": "215bc22be47110e1f4c9af3cd9d0958cf91794246d2914a099105a775d19033c"
+  },
+  "tools/internal/docsindex/swarm_claim.go": {
+    "source": "tools/internal/docsindex/swarm_claim.go",
+    "canonical": "085ef7d2ad0839533667407889cd592a9d363a071540dd655ea8ed40851e1ad4",
+    "published": "085ef7d2ad0839533667407889cd592a9d363a071540dd655ea8ed40851e1ad4"
+  },
+  "tools/internal/docsindex/swarm_claim_test.go": {
+    "source": "tools/internal/docsindex/swarm_claim_test.go",
+    "canonical": "4eaa1d2f977ad5e6742954f9ecc8749e163227c31bc400310527e4085a76b8e0",
+    "published": "4eaa1d2f977ad5e6742954f9ecc8749e163227c31bc400310527e4085a76b8e0"
+  },
+  "tools/internal/docsindex/swarm_requirements.go": {
+    "source": "tools/internal/docsindex/swarm_requirements.go",
+    "canonical": "f9cee6f2d78394f9e0b660e534e4ea93ad2b936ad88475088720fe8e0ad5c16c",
+    "published": "f9cee6f2d78394f9e0b660e534e4ea93ad2b936ad88475088720fe8e0ad5c16c"
+  },
+  "tools/internal/docsindex/swarm_requirements_test.go": {
+    "source": "tools/internal/docsindex/swarm_requirements_test.go",
+    "canonical": "8b687ed8498817dcaf03ca058f93f5a5cf977437f958c5a5899ba9db11d677ac",
+    "published": "8b687ed8498817dcaf03ca058f93f5a5cf977437f958c5a5899ba9db11d677ac"
+  },
+  "tools/internal/docsindex/taskrefs.go": {
+    "source": "tools/internal/docsindex/taskrefs.go",
+    "canonical": "60b8bae44d5b828b7b5ad190e9250138aa6098c25c7ef17650efee4cd0bbec8d",
+    "published": "60b8bae44d5b828b7b5ad190e9250138aa6098c25c7ef17650efee4cd0bbec8d"
+  },
+  "tools/internal/docsindex/taskrefs_test.go": {
+    "source": "tools/internal/docsindex/taskrefs_test.go",
+    "canonical": "edf18e16005bda3fd07b849f3bcd2e2e6df1ab1093e2e30d301bad184bbb84c5",
+    "published": "edf18e16005bda3fd07b849f3bcd2e2e6df1ab1093e2e30d301bad184bbb84c5"
+  },
+  "tools/internal/docsindex/worktree_docs_test.go": {
+    "source": "tools/internal/docsindex/worktree_docs_test.go",
+    "canonical": "f6827707f65cede1fd550477f619fd1f2390312b3450f794cb63afd842958441",
+    "published": "f6827707f65cede1fd550477f619fd1f2390312b3450f794cb63afd842958441"
+  },
+  "tools/internal/release/bump.go": {
+    "source": "tools/internal/release/bump.go",
+    "canonical": "1c44bd4b576e00de0693c98ae66c776e593ef1c7680d5ee9254841e02662408c",
+    "published": "1c44bd4b576e00de0693c98ae66c776e593ef1c7680d5ee9254841e02662408c"
+  },
+  "tools/internal/release/bump_test.go": {
+    "source": "tools/internal/release/bump_test.go",
+    "canonical": "7f34e0be1852ae819499ec31ea8f43e1494962224933a2566db62a9078a0df68",
+    "published": "7f34e0be1852ae819499ec31ea8f43e1494962224933a2566db62a9078a0df68"
+  },
+  "tools/internal/release/shiplog.go": {
+    "source": "tools/internal/release/shiplog.go",
+    "canonical": "15398dabb99e8999b94d75703b17b34aba66b5c7a66c1ba036dce33615757e64",
+    "published": "30584d7b367e223d3f59ded25ff035117ecf2ec22c86b58d095d0286c71ae5b3"
+  },
+  "tools/internal/release/sync.go": {
+    "source": "tools/internal/release/sync.go",
+    "canonical": "7457383c29edd20b5393a30718c8fe1218aef61b0f666676f28f8c3cebee366c",
+    "published": "7457383c29edd20b5393a30718c8fe1218aef61b0f666676f28f8c3cebee366c"
+  },
+  "tools/internal/skills/checkout.go": {
+    "source": "tools/internal/skills/checkout.go",
+    "canonical": "28dc5c890c7bc70a5e9daa4dd61df3f487490cbf68002e9bbe5141e73240fa88",
+    "published": "28dc5c890c7bc70a5e9daa4dd61df3f487490cbf68002e9bbe5141e73240fa88"
+  },
+  "tools/internal/skills/docs_address_test.go": {
+    "source": "tools/internal/skills/docs_address_test.go",
+    "canonical": "aaa945b2cf1ff81fa07f577f48ddbcfe80de25cc5739d85937562f4bdf5d0dd0",
+    "published": "aaa945b2cf1ff81fa07f577f48ddbcfe80de25cc5739d85937562f4bdf5d0dd0"
+  },
+  "tools/internal/skills/skills.go": {
+    "source": "tools/internal/skills/skills.go",
+    "canonical": "d905013d03ffa333f939257b007ec0b0ee0cbc79b91483633a104245b16cdfe1",
+    "published": "8e7cf2c04c7405c16393fb05dc693b1d04c141303bd51c8a6fb3a79baa89291a"
+  },
+  "tools/internal/skills/skills_test.go": {
+    "source": "tools/internal/skills/skills_test.go",
+    "canonical": "4758e3ff8ad48297a76fd0547b120437e1147912595785284b8ac1c61a6df16d",
+    "published": "4f17c00fdddfb8d4cb5d8fc7c0decd50d5a65289a43196420c3398907ea6c9df"
+  },
+  "tools/markdown-kanban/board.go": {
+    "source": "tools/markdown-kanban/board.go",
+    "canonical": "a412ad92ea60289ee00d78ec805c3bd0569c4809af77fd46c7d55520be6cd9e3",
+    "published": "a412ad92ea60289ee00d78ec805c3bd0569c4809af77fd46c7d55520be6cd9e3"
+  },
+  "tools/markdown-kanban/board_test.go": {
+    "source": "tools/markdown-kanban/board_test.go",
+    "canonical": "2f1985c41c4159356a086016f691e5e9de87d4f5c328e0b8e096e646bcebe45a",
+    "published": "2f1985c41c4159356a086016f691e5e9de87d4f5c328e0b8e096e646bcebe45a"
+  },
+  "tools/markdown-kanban/go.mod": {
+    "source": "tools/markdown-kanban/go.mod",
+    "canonical": "801cf2fb8802931701dde93d589f035509eb84f4529e30aeda7549ee50dcf3d5",
+    "published": "801cf2fb8802931701dde93d589f035509eb84f4529e30aeda7549ee50dcf3d5"
+  },
+  "tools/markdown-kanban/goals.go": {
+    "source": "tools/markdown-kanban/goals.go",
+    "canonical": "14e4ae4285634879064db5d025bca643ed32f0aabab6f8fe97fb3823251e1830",
+    "published": "14e4ae4285634879064db5d025bca643ed32f0aabab6f8fe97fb3823251e1830"
+  },
+  "tools/markdown-kanban/options.go": {
+    "source": "tools/markdown-kanban/options.go",
+    "canonical": "0c56c434e98020699375eb9a99507d413fe2826a260510cc7fe70595bbd07193",
+    "published": "0c56c434e98020699375eb9a99507d413fe2826a260510cc7fe70595bbd07193"
+  }
+}
